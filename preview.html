@@ -1075,6 +1075,103 @@ p {
       padding-top: 5rem;
       padding-bottom: 6rem;
     }
+    .hero-product-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 4.3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(197, 160, 89, 0.12);
+      background: #141210;
+    }
+
+    .hero-product-frame__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 58%;
+      display: block;
+    }
+
+    .hero-product-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 52%, transparent 52%, rgba(16, 14, 12, 0.65) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-lamp-glow {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 58%;
+      height: 58%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 236, 179, 0.42) 0%,
+        rgba(218, 175, 92, 0.22) 38%,
+        rgba(130, 185, 255, 0.10) 62%,
+        transparent 78%
+      );
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 3;
+      animation: lampRadiancePulse 4.5s ease-in-out infinite;
+      transition: filter 0.5s ease, opacity 0.5s ease;
+    }
+
+    .hero-lamp-halo {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      width: 92%;
+      height: 82%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(245, 198, 108, 0.18) 0%,
+        rgba(197, 160, 89, 0.08) 48%,
+        transparent 75%
+      );
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 3;
+      animation: lampHaloBreath 6s ease-in-out infinite;
+    }
+
+    .interactive-lamp-stage:hover .hero-lamp-glow {
+      filter: brightness(1.28);
+    }
+
+    @keyframes lampRadiancePulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: translate(-50%, -50%) scale(0.95);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+    }
+
+    @keyframes lampHaloBreath {
+      0%, 100% {
+        opacity: 0.35;
+        transform: translate(-50%, -50%) scale(0.97);
+      }
+      50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.04);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1181,9 +1278,11 @@ p {
               <span class="badge-gold">Studio Day • 15% Ambient Glow</span>
             </div>
 
-            <!-- Product 1 Hero Showcase -->
-            <div class="hero-product-frame" style="position: relative; max-width: 360px; margin: 0 auto; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.35); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); background: #1A1714;">
-              <img src="assets/product-1-thumb.jpg" alt="The Kensington Saddle Table Lamp — Product 1" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;">
+            <!-- Product 1 Hero Showcase with Lamp-Only Illumination Animation -->
+            <div class="hero-product-frame">
+              <img src="assets/product-1-thumb.jpg" alt="The Kensington Saddle Table Lamp — Product 1" class="hero-product-frame__img">
+              <div class="hero-lamp-halo" aria-hidden="true"></div>
+              <div class="hero-lamp-glow" aria-hidden="true"></div>
             </div>
 
             <!-- Dimmer Controller -->

@@ -47,23 +47,25 @@
 
       <!-- Clean Architectural Lamp Stage (Fixed 15% Studio Lighting) -->
       <div style="position: relative;">
-        <div class="interactive-lamp-stage" style="padding: 3.5rem 2.5rem;">
+        <div class="interactive-lamp-stage" style="padding: 1.75rem 1.75rem 2rem;">
           <!-- Floating Ambient Motes -->
-          <div class="ambient-mote mote-1"></div>
-          <div class="ambient-mote mote-2"></div>
-          <div class="ambient-mote mote-3"></div>
+          <div class="ambient-mote mote-1" style="z-index: 4;"></div>
+          <div class="ambient-mote mote-2" style="z-index: 4;"></div>
+          <div class="ambient-mote mote-3" style="z-index: 4;"></div>
 
-          <div style="text-align: right; margin-bottom: 1.5rem; position: relative; z-index: 5;">
+          <div style="text-align: right; margin-bottom: 1.25rem; position: relative; z-index: 5;">
             <span class="badge-gold">Studio Day • 15% Ambient Radiance</span>
           </div>
 
-          <!-- Product 1 Hero Showcase with Subtle 15% Ambient Illumination -->
-          <div class="hero-product-frame" style="position: relative; max-width: 360px; margin: 0 auto; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.35); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); background: #1A1714;">
+          <!-- Product 1 Hero Showcase with Lamp-Only Illumination Animation -->
+          <div class="hero-product-frame">
             {%- if section.settings.hero_image != blank -%}
-              <img src="{{ section.settings.hero_image | image_url: width: 900 }}" alt="{{ section.settings.hero_image.alt | default: 'The Kensington Saddle Table Lamp — Product 1' | escape }}" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;">
+              <img src="{{ section.settings.hero_image | image_url: width: 1000 }}" alt="{{ section.settings.hero_image.alt | default: 'The Kensington Saddle Table Lamp — Product 1' | escape }}" class="hero-product-frame__img">
             {%- else -%}
-              <img src="{{ 'product-1-thumb.jpg' | asset_url }}" alt="The Kensington Saddle Table Lamp — Product 1" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;">
+              <img src="{{ 'product-1-thumb.jpg' | asset_url }}" alt="The Kensington Saddle Table Lamp — Product 1" class="hero-product-frame__img">
             {%- endif -%}
+            <div class="hero-lamp-halo" aria-hidden="true"></div>
+            <div class="hero-lamp-glow" aria-hidden="true"></div>
           </div>
 
           <div style="margin-top: 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem;">
