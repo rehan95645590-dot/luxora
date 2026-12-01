@@ -7,18 +7,22 @@
     </div>
 
     <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-      {%- if collections[section.settings.collection].products.size > 0 -%}
-        {%- for product in collections[section.settings.collection].products limit: section.settings.products_to_show -%}
+      {%- liquid
+        assign selected_collection = collections[section.settings.collection]
+        if selected_collection == blank or selected_collection.products.size == 0
+          assign selected_collection = collections['all']
+        endif
+      -%}
+      {%- if selected_collection.products.size > 0 -%}
+        {%- for product in selected_collection.products limit: section.settings.products_to_show -%}
           {% render 'product-card', product_card_product: product %}
         {%- endfor -%}
       {%- else -%}
-        <!-- Curated Mock Leather Lamps for Preview and Immediate Use -->
+        <!-- Curated Leather Lamps (Products 1-6) -->
         <div class="product-card">
           <div class="product-card__media-wrapper">
-            <div class="product-card__placeholder">
-              <div class="placeholder-leather-texture"></div>
-              <span class="placeholder-title">The Kensington Table Lamp</span>
-            </div>
+            <img src="{{ 'product-1-thumb.jpg' | asset_url }}" alt="The Kensington Table Lamp" class="product-card__image product-card__image--primary" style="width:100%;height:100%;object-fit:cover;">
+            <img src="{{ 'product-1-hover.jpg' | asset_url }}" alt="The Kensington Table Lamp Alternate View" class="product-card__image product-card__image--hover" style="width:100%;height:100%;object-fit:cover;">
             <div class="product-card__badges">
               <span class="badge-leather-tag">Full-Grain Leather</span>
               <span class="badge-gold">Signature Piece</span>
@@ -40,10 +44,8 @@
 
         <div class="product-card">
           <div class="product-card__media-wrapper">
-            <div class="product-card__placeholder">
-              <div class="placeholder-leather-texture"></div>
-              <span class="placeholder-title">The Mayfair Architect Desk Lamp</span>
-            </div>
+            <img src="{{ 'product-2-thumb.jpg' | asset_url }}" alt="The Mayfair Architect Desk Lamp" class="product-card__image product-card__image--primary" style="width:100%;height:100%;object-fit:cover;">
+            <img src="{{ 'product-2-hover.jpg' | asset_url }}" alt="The Mayfair Architect Desk Lamp Alternate View" class="product-card__image product-card__image--hover" style="width:100%;height:100%;object-fit:cover;">
             <div class="product-card__badges">
               <span class="badge-leather-tag">Bridle Leather</span>
             </div>
@@ -64,10 +66,8 @@
 
         <div class="product-card">
           <div class="product-card__media-wrapper">
-            <div class="product-card__placeholder">
-              <div class="placeholder-leather-texture"></div>
-              <span class="placeholder-title">The Manhattan Floor Lamp</span>
-            </div>
+            <img src="{{ 'product-3-thumb.jpg' | asset_url }}" alt="The Manhattan Floor Reading Lamp" class="product-card__image product-card__image--primary" style="width:100%;height:100%;object-fit:cover;">
+            <img src="{{ 'product-3-hover.jpg' | asset_url }}" alt="The Manhattan Floor Reading Lamp Alternate View" class="product-card__image product-card__image--hover" style="width:100%;height:100%;object-fit:cover;">
             <div class="product-card__badges">
               <span class="badge-leather-tag">Full-Grain Leather</span>
               <span class="badge-gold">Limited Edition</span>
@@ -89,10 +89,8 @@
 
         <div class="product-card">
           <div class="product-card__media-wrapper">
-            <div class="product-card__placeholder">
-              <div class="placeholder-leather-texture"></div>
-              <span class="placeholder-title">The Florentine Bedside Sconce</span>
-            </div>
+            <img src="{{ 'product-4-thumb.jpg' | asset_url }}" alt="The Florentine Bedside Sconce" class="product-card__image product-card__image--primary" style="width:100%;height:100%;object-fit:cover;">
+            <img src="{{ 'product-4-hover.jpg' | asset_url }}" alt="The Florentine Bedside Sconce Alternate View" class="product-card__image product-card__image--hover" style="width:100%;height:100%;object-fit:cover;">
             <div class="product-card__badges">
               <span class="badge-leather-tag">Vegetable Tanned</span>
             </div>
@@ -106,6 +104,51 @@
             <p class="product-card__subtitle text-muted">Olive Drab Leather Strap & Warm Linen Shade</p>
             <div class="product-card__footer">
               <div class="price-wrapper"><span class="price-item font-medium">$340 USD / £270 GBP</span></div>
+              <span class="voltage-indicator">Dual Voltage UK (230V) / US (120V)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__media-wrapper">
+            <img src="{{ 'product-5-thumb.jpg' | asset_url }}" alt="The Belgravia Column Lamp" class="product-card__image product-card__image--primary" style="width:100%;height:100%;object-fit:cover;">
+            <img src="{{ 'product-5-hover.jpg' | asset_url }}" alt="The Belgravia Column Lamp Alternate View" class="product-card__image product-card__image--hover" style="width:100%;height:100%;object-fit:cover;">
+            <div class="product-card__badges">
+              <span class="badge-leather-tag">Tuscan Calfskin</span>
+            </div>
+          </div>
+          <div class="product-card__content">
+            <div class="product-card__rating">
+              <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+              <span class="rating-text">5.0 (31 verified reviews)</span>
+            </div>
+            <h3 class="product-card__title"><a href="#">The Belgravia Column Lamp</a></h3>
+            <p class="product-card__subtitle text-muted">Chestnut Saddle Leather & Brushed Brass Plinth</p>
+            <div class="product-card__footer">
+              <div class="price-wrapper"><span class="price-item font-medium">$620 USD / £490 GBP</span></div>
+              <span class="voltage-indicator">Dual Voltage UK (230V) / US (120V)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__media-wrapper">
+            <img src="{{ 'product-6-thumb.jpg' | asset_url }}" alt="The Savile Atelier Study Lamp" class="product-card__image product-card__image--primary" style="width:100%;height:100%;object-fit:cover;">
+            <img src="{{ 'product-6-hover.jpg' | asset_url }}" alt="The Savile Atelier Study Lamp Alternate View" class="product-card__image product-card__image--hover" style="width:100%;height:100%;object-fit:cover;">
+            <div class="product-card__badges">
+              <span class="badge-leather-tag">Hand-Stitched</span>
+              <span class="badge-gold">Atelier Edition</span>
+            </div>
+          </div>
+          <div class="product-card__content">
+            <div class="product-card__rating">
+              <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+              <span class="rating-text">5.0 (24 verified reviews)</span>
+            </div>
+            <h3 class="product-card__title"><a href="#">The Savile Atelier Study Lamp</a></h3>
+            <p class="product-card__subtitle text-muted">Deep Havana Leather & Warm Alabaster Diffuser</p>
+            <div class="product-card__footer">
+              <div class="price-wrapper"><span class="price-item font-medium">$740 USD / £585 GBP</span></div>
               <span class="voltage-indicator">Dual Voltage UK (230V) / US (120V)</span>
             </div>
           </div>

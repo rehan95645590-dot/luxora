@@ -57,12 +57,13 @@
             <span class="badge-gold">Studio Day • 15% Ambient Radiance</span>
           </div>
 
-          <!-- Layered Lamp Structure with Subtle 15% Illumination -->
-          <div class="lamp-fixture">
-            <div class="lamp-shade lamp-shade--subtle"></div>
-            <div class="lamp-light-cone lamp-light-cone--subtle"></div>
-            <div class="lamp-stem"></div>
-            <div class="lamp-base"></div>
+          <!-- Product 1 Hero Showcase with Subtle 15% Ambient Illumination -->
+          <div class="hero-product-frame" style="position: relative; max-width: 360px; margin: 0 auto; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.35); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); background: #1A1714;">
+            {%- if section.settings.hero_image != blank -%}
+              <img src="{{ section.settings.hero_image | image_url: width: 900 }}" alt="{{ section.settings.hero_image.alt | default: 'The Kensington Saddle Table Lamp — Product 1' | escape }}" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;">
+            {%- else -%}
+              <img src="{{ 'product-1-thumb.jpg' | asset_url }}" alt="The Kensington Saddle Table Lamp — Product 1" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;">
+            {%- endif -%}
           </div>
 
           <div style="margin-top: 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem;">
@@ -120,6 +121,11 @@
       "type": "url",
       "id": "secondary_button_link",
       "label": "Secondary Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Product Image (defaults to Product 1)"
     }
   ]
 }
