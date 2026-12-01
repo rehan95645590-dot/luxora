@@ -82,26 +82,29 @@
               Vegetable-Tanned Tuscan Leather • Solid Turn-Cast Brass
             </p>
 
-            <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem;">
+            <div class="hero-card-actions">
               {%- if hero_prod != blank -%}
                 {%- if hero_prod.available -%}
-                  <form method="post" action="/cart/add" data-type="add-to-cart-form" style="margin: 0;">
+                  <form method="post" action="/cart/add" data-type="add-to-cart-form" class="hero-card-actions__form">
                     <input type="hidden" name="id" value="{{ hero_prod.selected_or_first_available_variant.id }}">
-                    <button type="submit" class="btn btn--gold" style="padding: 0.75rem 1.5rem; font-size: 0.85rem;">
-                      <span>Acquire Piece &mdash; {{ hero_prod.price | money }}</span>
+                    <button type="submit" class="hero-buy-btn">
+                      <span>Acquire Piece</span>
+                      <span class="hero-buy-btn__divider" aria-hidden="true"></span>
+                      <span class="hero-buy-btn__price">{{ hero_prod.price | money }}</span>
                       {% render 'icon-arrow' %}
                     </button>
                   </form>
                 {%- else -%}
-                  <a href="{{ hero_prod.url }}" class="btn btn--outline-gold" style="padding: 0.75rem 1.5rem; font-size: 0.85rem;">
+                  <a href="{{ hero_prod.url }}" class="hero-buy-btn">
                     <span>View Availability</span>
+                    {% render 'icon-arrow' %}
                   </a>
                 {%- endif -%}
-                <a href="{{ hero_prod.url }}" class="btn btn--outline-gold" style="padding: 0.75rem 1.25rem; font-size: 0.85rem;">
-                  View Details
+                <a href="{{ hero_prod.url }}" class="hero-details-link">
+                  View Full Specifications
                 </a>
               {%- else -%}
-                <a href="/collections/all" class="btn btn--gold" style="padding: 0.75rem 1.5rem; font-size: 0.85rem;">
+                <a href="/collections/all" class="hero-buy-btn">
                   <span>Acquire This Piece</span>
                   {% render 'icon-arrow' %}
                 </a>

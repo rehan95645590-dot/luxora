@@ -1172,6 +1172,74 @@ p {
         transform: translate(-50%, -50%) scale(1.04);
       }
     }
+
+    .hero-card-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-buy-btn {
+      width: 100%;
+      max-width: 320px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.65rem;
+      border: 1px solid rgba(236, 204, 134, 0.55);
+      border-radius: 3px;
+      background: linear-gradient(135deg, #D4B26A 0%, #C5A059 55%, #B08B42 100%);
+      color: #141312;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(197, 160, 89, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .hero-buy-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #DFBE78 0%, #CFA960 55%, #BC954A 100%);
+      box-shadow: 0 14px 32px rgba(197, 160, 89, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .hero-buy-btn__divider {
+      width: 1px;
+      height: 12px;
+      background: rgba(20, 19, 18, 0.28);
+    }
+
+    .hero-buy-btn__price {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-details-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C8BFB3;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hero-details-link:hover {
+      color: var(--color-gold);
+      border-color: var(--color-gold);
+    }
   </style>
 </head>
 <body>
@@ -1293,12 +1361,15 @@ p {
               <p style="color: var(--color-gold); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.25rem;">
                 Vegetable-Tanned Tuscan Leather • Solid Turn-Cast Brass
               </p>
-              <div style="margin-top: 1.15rem; display: flex; justify-content: center; gap: 0.75rem;">
-                <button type="button" class="btn btn--gold" style="padding: 0.75rem 1.5rem; font-size: 0.85rem;" onclick="toggleCart()">
-                  <span>Acquire Piece &mdash; $495</span>
+              <div class="hero-card-actions">
+                <button type="button" class="hero-buy-btn" onclick="toggleCart()">
+                  <span>Acquire Piece</span>
+                  <span class="hero-buy-btn__divider" aria-hidden="true"></span>
+                  <span class="hero-buy-btn__price">$495</span>
+                  <span>&rarr;</span>
                 </button>
-                <a href="#collection" class="btn btn--outline-gold" style="padding: 0.75rem 1.25rem; font-size: 0.85rem;">
-                  View Details
+                <a href="#collection" class="hero-details-link">
+                  View Full Specifications
                 </a>
               </div>
             </div>
