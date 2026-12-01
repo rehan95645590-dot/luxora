@@ -68,11 +68,45 @@
             <div class="hero-lamp-glow" aria-hidden="true"></div>
           </div>
 
-          <div style="margin-top: 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem;">
-            <h3 class="font-serif" style="color: #FFFFFF; font-size: 1.35rem;">The Kensington Saddle Table Lamp</h3>
+          {%- liquid
+            assign hero_prod = section.settings.hero_product
+            if hero_prod == blank
+              assign hero_prod = collections['all'].products.first
+            endif
+          -%}
+          <div style="margin-top: 1.5rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem;">
+            <h3 class="font-serif" style="color: #FFFFFF; font-size: 1.35rem;">
+              {{ hero_prod.title | default: 'The Kensington Saddle Table Lamp' }}
+            </h3>
             <p style="color: var(--color-gold); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.25rem;">
               Vegetable-Tanned Tuscan Leather • Solid Turn-Cast Brass
             </p>
+
+            <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem;">
+              {%- if hero_prod != blank -%}
+                {%- if hero_prod.available -%}
+                  <form method="post" action="/cart/add" data-type="add-to-cart-form" style="margin: 0;">
+                    <input type="hidden" name="id" value="{{ hero_prod.selected_or_first_available_variant.id }}">
+                    <button type="submit" class="btn btn--gold" style="padding: 0.75rem 1.5rem; font-size: 0.85rem;">
+                      <span>Acquire Piece &mdash; {{ hero_prod.price | money }}</span>
+                      {% render 'icon-arrow' %}
+                    </button>
+                  </form>
+                {%- else -%}
+                  <a href="{{ hero_prod.url }}" class="btn btn--outline-gold" style="padding: 0.75rem 1.5rem; font-size: 0.85rem;">
+                    <span>View Availability</span>
+                  </a>
+                {%- endif -%}
+                <a href="{{ hero_prod.url }}" class="btn btn--outline-gold" style="padding: 0.75rem 1.25rem; font-size: 0.85rem;">
+                  View Details
+                </a>
+              {%- else -%}
+                <a href="/collections/all" class="btn btn--gold" style="padding: 0.75rem 1.5rem; font-size: 0.85rem;">
+                  <span>Acquire This Piece</span>
+                  {% render 'icon-arrow' %}
+                </a>
+              {%- endif -%}
+            </div>
           </div>
         </div>
       </div>
@@ -128,6 +162,11 @@
       "type": "image_picker",
       "id": "hero_image",
       "label": "Hero Product Image (defaults to Product 1)"
+    },
+    {
+      "type": "product",
+      "id": "hero_product",
+      "label": "Hero Featured Product (for Buy Button)"
     }
   ]
 }
