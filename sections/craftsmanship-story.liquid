@@ -4,15 +4,14 @@
       
       <!-- Visual Column -->
       <div style="position: relative;">
-        <div style="border: 1px solid rgba(197, 160, 89, 0.4); padding: 1.5rem; border-radius: var(--radius-sm); background: #1C1917;">
-          <div style="aspect-ratio: 4/5; background: radial-gradient(circle at 50% 50%, #3B2A1E 0%, #151311 85%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; border-radius: var(--radius-sm); border: 1px dashed rgba(197, 160, 89, 0.3);">
-            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--color-gold);">⚜</div>
-            <h4 class="font-serif font-serif-italic" style="color: #FFFFFF; font-size: 1.6rem; margin-bottom: 1rem;">
-              "True luxury is felt before it is seen."
-            </h4>
-            <p style="color: #BAAF9F; font-size: 0.9rem; max-width: 320px;">
-              Master leather craftsman burnishing natural beeswax into Italian full-grain hide.
-            </p>
+        <div style="border: 1px solid rgba(197, 160, 89, 0.4); padding: 1rem; border-radius: var(--radius-sm); background: #1C1917;">
+          <div style="position: relative; aspect-ratio: 4/5; border-radius: var(--radius-sm); overflow: hidden; background: #151311;">
+            {%- if section.settings.image != blank -%}
+              <img src="{{ section.settings.image | image_url: width: 1000 }}" alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            {%- else -%}
+              <img src="{{ 'product-2-thumb.jpg' | asset_url }}" alt="Oreliaa Atelier Craftsmanship" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            {%- endif -%}
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(20, 19, 18, 0.68) 100%); pointer-events: none;"></div>
           </div>
         </div>
 
@@ -104,6 +103,11 @@
       "type": "url",
       "id": "button_link",
       "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Story Feature Image"
     }
   ]
 }
