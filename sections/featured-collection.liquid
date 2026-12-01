@@ -8,7 +8,10 @@
 
     <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
       {%- liquid
-        assign selected_collection = collections[section.settings.collection]
+        assign selected_collection = section.settings.collection
+        if selected_collection != blank and selected_collection.products == blank and collections[selected_collection] != blank
+          assign selected_collection = collections[selected_collection]
+        endif
         if selected_collection == blank or selected_collection.products.size == 0
           assign selected_collection = collections['all']
         endif
