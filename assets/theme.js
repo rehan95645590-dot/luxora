@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCurrencyModal();
   initAccordions();
   initProductVariants();
+  initProductGallery();
 });
 
 // Cart Drawer Controller
@@ -171,5 +172,40 @@ function initProductVariants() {
   });
 }
 
+// Product Page Multi-Image Gallery
+function initProductGallery() {
+  const gallery = document.querySelector('[data-product-gallery]');
+  if (!gallery) return;
 
-);
+  const mainImg = document.getElementById('main-product-featured-img');
+  const thumbs = Array.from(gallery.querySelectorAll('[data-gallery-thumb]'));
+  const prevBtn = gallery.querySelector('[data-gallery-prev]');
+  const nextBtn = gallery.querySelector('[data-gallery-next]');
+
+  if (!mainImg || thumbs.length === 0) return;
+
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    currentIndex = (index + thumbs.length) % thumbs.length;
+    const activeThumb = thumbs[currentIndex];
+    const newSrc = activeThumb.dataset.mediaSrc;
+    const newAlt = activeThumb.dataset.mediaAlt;
+
+    if (newSrc) mainImg.src = newSrc;
+    if (newAlt) mainImg.alt = newAlt;
+
+    thumbs.forEach((t, i) => t.classList.toggle('active', i === currentIndex));
+  }
+
+  thumbs.forEach((thumb, index) => {
+    thumb.addEventListener('click', () => showSlide(index));
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+  }
+}

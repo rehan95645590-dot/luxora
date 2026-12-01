@@ -1189,3 +1189,90 @@ p {
   color: var(--color-gold);
   border-color: var(--color-gold);
 }
+
+/* Product Page Multi-Image Gallery */
+.product-gallery__stage {
+  aspect-ratio: 4 / 5;
+  background: radial-gradient(circle, #2A241F 0%, #151311 100%);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-gallery__main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.25s ease;
+}
+
+.product-gallery__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  background: rgba(20, 19, 18, 0.72);
+  color: #FBF9F5;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.product-gallery__nav:hover {
+  background: rgba(197, 160, 89, 0.9);
+  border-color: var(--color-gold);
+  color: #141312;
+}
+
+.product-gallery__nav--prev { left: 1rem; }
+.product-gallery__nav--next { right: 1rem; }
+
+.product-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.product-gallery__thumb {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #151311;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.product-gallery__thumb:hover {
+  opacity: 1;
+  border-color: rgba(197, 160, 89, 0.65);
+}
+
+.product-gallery__thumb.active {
+  opacity: 1;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 1px var(--color-gold);
+}
+
+.product-gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
