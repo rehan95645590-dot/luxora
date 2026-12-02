@@ -57,26 +57,29 @@
             <span class="badge-gold">Studio Day • 15% Ambient Radiance</span>
           </div>
 
-          <!-- Product 1 Hero Showcase with Lamp-Only Illumination Animation -->
+          {%- liquid
+            assign hero_prod = section.settings.hero_product
+            if hero_prod == blank
+              assign hero_prod = collections['all'].products[2] | default: collections['all'].products.first
+            endif
+          -%}
+
+          <!-- Hero Showcase with Lamp-Only Illumination Animation -->
           <div class="hero-product-frame">
             {%- if section.settings.hero_image != blank -%}
-              <img src="{{ section.settings.hero_image | image_url: width: 1000 }}" alt="{{ section.settings.hero_image.alt | default: 'The Kensington Saddle Table Lamp — Product 1' | escape }}" class="hero-product-frame__img">
+              <img src="{{ section.settings.hero_image | image_url: width: 1000 }}" alt="{{ section.settings.hero_image.alt | default: hero_prod.title | default: 'The Manhattan Floor Reading Lamp — Product 3' | escape }}" class="hero-product-frame__img">
+            {%- elsif section.settings.hero_product != blank and hero_prod.featured_media != blank -%}
+              <img src="{{ hero_prod.featured_media | image_url: width: 1000 }}" alt="{{ hero_prod.title | escape }}" class="hero-product-frame__img">
             {%- else -%}
-              <img src="{{ 'product-1-thumb.jpg' | asset_url }}" alt="The Kensington Saddle Table Lamp — Product 1" class="hero-product-frame__img">
+              <img src="{{ 'product-3-thumb.jpg' | asset_url }}" alt="{{ hero_prod.title | default: 'The Manhattan Floor Reading Lamp — Product 3' | escape }}" class="hero-product-frame__img">
             {%- endif -%}
             <div class="hero-lamp-halo" aria-hidden="true"></div>
             <div class="hero-lamp-glow" aria-hidden="true"></div>
           </div>
 
-          {%- liquid
-            assign hero_prod = section.settings.hero_product
-            if hero_prod == blank
-              assign hero_prod = collections['all'].products.first
-            endif
-          -%}
           <div style="margin-top: 1.5rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem;">
             <h3 class="font-serif" style="color: #FFFFFF; font-size: 1.35rem;">
-              {{ hero_prod.title | default: 'The Kensington Saddle Table Lamp' }}
+              {{ hero_prod.title | default: 'The Manhattan Floor Reading Lamp' }}
             </h3>
             <p style="color: var(--color-gold); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.25rem;">
               Vegetable-Tanned Tuscan Leather • Solid Turn-Cast Brass
