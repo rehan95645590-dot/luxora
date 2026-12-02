@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="container">
-    <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+    <button type="button" class="mobile-nav-toggle" data-mobile-nav-open aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav-drawer">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
 
@@ -20,7 +20,7 @@
     </div>
 
     <div class="site-header__actions">
-      <button class="action-btn" data-currency-modal-open aria-label="Choose country and currency">
+      <button type="button" class="action-btn action-btn--region" data-currency-modal-open aria-label="Choose country and currency">
         <span style="font-size: 0.75rem; letter-spacing: 0.1em; font-weight: 600; color: var(--color-gold);">REGION</span>
       </button>
 
@@ -28,7 +28,7 @@
         {% render 'icon-search' %}
       </a>
 
-      <button class="action-btn cart-trigger" data-cart-drawer-open aria-label="Open shopping bag">
+      <button type="button" class="action-btn cart-trigger" data-cart-drawer-open aria-label="Open shopping bag">
         {% render 'icon-cart' %}
         <span class="cart-count-bubble" style="{% if cart.item_count == 0 %}display: none;{% endif %}">
           {{ cart.item_count }}
@@ -37,6 +37,32 @@
     </div>
   </div>
 </header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-nav-backdrop" class="mobile-nav-backdrop" data-mobile-nav-close></div>
+<aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+  <div class="mobile-nav-drawer__header">
+    <span class="site-header__logo-text" style="font-size: 1.25rem;">{{ section.settings.logo_text | default: "ORELIAA" }}</span>
+    <button type="button" class="action-btn" data-mobile-nav-close aria-label="Close navigation">
+      {% render 'icon-close' %}
+    </button>
+  </div>
+
+  <nav class="mobile-nav-drawer__links" aria-label="Mobile Menu">
+    <a href="/collections/all" class="mobile-nav-drawer__link" data-mobile-nav-close>Catalog</a>
+    <a href="/collections/desk-lamps" class="mobile-nav-drawer__link" data-mobile-nav-close>Desk Lamps</a>
+    <a href="/collections/table-lamps" class="mobile-nav-drawer__link" data-mobile-nav-close>Table Lamps</a>
+    <a href="/collections/floor-lamps" class="mobile-nav-drawer__link" data-mobile-nav-close>Floor Lamps</a>
+    <a href="#story" class="mobile-nav-drawer__link" data-mobile-nav-close>Craftsmanship</a>
+    <a href="/search" class="mobile-nav-drawer__link" data-mobile-nav-close>Search Store</a>
+  </nav>
+
+  <div class="mobile-nav-drawer__footer">
+    <button type="button" class="btn btn--outline-gold" style="width: 100%; justify-content: center; color: var(--color-dark); border-color: var(--color-border);" data-currency-modal-open data-mobile-nav-close>
+      <span data-active-region-label>UK (GBP £) & US (USD $)</span>
+    </button>
+  </div>
+</aside>
 
 {% schema %}
 {

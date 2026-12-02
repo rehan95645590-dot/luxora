@@ -3,11 +3,47 @@
  */
 document.addEventListener('DOMContentLoaded', () => {
   initCartDrawer();
+  initMobileNav();
   initCurrencyModal();
   initAccordions();
   initProductVariants();
   initProductGallery();
 });
+
+// Mobile Navigation Drawer Controller
+function initMobileNav() {
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
+  const openBtn = document.querySelector('[data-mobile-nav-open]');
+  const closeTriggers = document.querySelectorAll('[data-mobile-nav-close]');
+
+  if (!drawer || !backdrop || !openBtn) return;
+
+  function openNav() {
+    drawer.classList.add('active');
+    backdrop.classList.add('active');
+    drawer.setAttribute('aria-hidden', 'false');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeNav() {
+    drawer.classList.remove('active');
+    backdrop.classList.remove('active');
+    drawer.setAttribute('aria-hidden', 'true');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openNav();
+  });
+
+  closeTriggers.forEach(el => {
+    el.addEventListener('click', closeNav);
+  });
+}
 
 // Cart Drawer Controller
 function initCartDrawer() {

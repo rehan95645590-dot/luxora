@@ -2,8 +2,16 @@
 <div class="announcement-bar" role="region" aria-label="Announcement">
   <div class="container">
     <div class="announcement-bar__shipping">
-      {% render 'icon-truck' %}
-      <span>{{ section.settings.text }}</span>
+      <div class="announcement-bar__track">
+        <span class="announcement-bar__item">
+          {% render 'icon-truck' %}
+          <span>{{ section.settings.text }}</span>
+        </span>
+        <span class="announcement-bar__item announcement-bar__item--clone" aria-hidden="true">
+          {% render 'icon-truck' %}
+          <span>{{ section.settings.text }}</span>
+        </span>
+      </div>
     </div>
 
     <div class="announcement-bar__actions">
