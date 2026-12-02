@@ -42,13 +42,6 @@
         "price_display": "$580 USD / £460 GBP"
       }
     },
-    "collections_grid": {
-      "type": "collections-grid",
-      "settings": {
-        "eyebrow": "Explore by Category",
-        "heading": "Curated Illumination Categories"
-      }
-    },
     "customer_reviews": {
       "type": "customer-reviews",
       "settings": {
@@ -71,7 +64,6 @@
     "featured_collection",
     "craftsmanship_story",
     "product_showcase",
-    "collections_grid",
     "customer_reviews",
     "newsletter"
   ]
