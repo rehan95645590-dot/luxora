@@ -81,8 +81,17 @@
             <h3 class="font-serif" style="color: #FFFFFF; font-size: 1.35rem;">
               {{ hero_prod.title | default: 'The Manhattan Floor Reading Lamp' }}
             </h3>
+            {%- liquid
+              assign hero_subtitle = hero_prod.metafields.custom.leather_type
+              if hero_subtitle == blank and hero_prod.description != blank
+                assign hero_subtitle = hero_prod.description | strip_html | strip_newlines | truncatewords: 8
+              endif
+              if hero_subtitle == blank
+                assign hero_subtitle = hero_prod.type | default: 'Handcrafted Ambient Illumination'
+              endif
+            -%}
             <p style="color: var(--color-gold); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.25rem;">
-              Vegetable-Tanned Tuscan Leather • Solid Turn-Cast Brass
+              {{ hero_subtitle }}
             </p>
 
             <div class="hero-card-actions">

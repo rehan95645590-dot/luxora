@@ -78,9 +78,20 @@
       <a href="{{ p.url }}">{{ p.title | default: "Hand-Stitched Saddle Desk Lamp" }}</a>
     </h3>
 
-    <p class="product-card__subtitle text-muted">
-      {{ p.metafields.custom.leather_type | default: "Tuscan Vegetable-Tanned Leather & Brushed Brass" }}
-    </p>
+    {%- liquid
+      assign card_subtitle = p.metafields.custom.leather_type
+      if card_subtitle == blank and p.description != blank
+        assign card_subtitle = p.description | strip_html | strip_newlines | truncatewords: 10
+      endif
+      if card_subtitle == blank
+        assign card_subtitle = p.type
+      endif
+    -%}
+    {%- if card_subtitle != blank -%}
+      <p class="product-card__subtitle text-muted">
+        {{ card_subtitle }}
+      </p>
+    {%- endif -%}
 
     <div class="product-card__footer">
       {% render 'price', product: p %}
