@@ -36,10 +36,7 @@
     "product_showcase": {
       "type": "product-showcase",
       "settings": {
-        "eyebrow": "Architectural Spotlight",
-        "heading": "The Mayfair Leather Architect Desk Lamp",
-        "subtitle": "Featuring 360-degree brass swivel articulation and hand-stitched English bridle leather stem.",
-        "price_display": "$580 USD / £460 GBP"
+        "eyebrow": "Collector Spotlight"
       }
     },
     "customer_reviews": {
