@@ -995,13 +995,12 @@ p {
   z-index: 2;
 }
 
-/* Hero Product 1 Frame & Lamp-Only Illumination Animation (Image stays 100% still) */
+/* Hero Product Frame & Lamp-Only Illumination Animation (Full image visible, zero crop) */
 .hero-product-frame {
   position: relative;
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  aspect-ratio: 4 / 4.3;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid rgba(197, 160, 89, 0.38);
@@ -1011,9 +1010,10 @@ p {
 
 .hero-product-frame__img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 58%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+  object-position: center center;
   display: block;
 }
 
@@ -1372,8 +1372,10 @@ p {
 
   .hero-product-frame {
     max-width: 100%;
-    aspect-ratio: 16 / 11;
-    max-height: 38vh;
+  }
+
+  .hero-product-frame__img {
+    max-height: 42vh;
   }
 
   .hero-card-meta {
