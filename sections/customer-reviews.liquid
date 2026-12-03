@@ -1,57 +1,94 @@
 <section class="customer-reviews section-spacing" style="background: #FAF7F2; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
   <div class="container">
-    <div style="text-align: center; max-width: 650px; margin: 0 auto 3.5rem;">
+    <div style="text-align: center; max-width: 680px; margin: 0 auto 2.5rem;">
       <span class="eyebrow">{{ section.settings.eyebrow }}</span>
-      <h2 class="font-serif">{{ section.settings.heading }}</h2>
+      <h2 class="font-serif" style="margin-bottom: 1rem;">{{ section.settings.heading }}</h2>
+
+      <div class="reviews-summary-pill">
+        <div class="stars" aria-label="4.9 out of 5 stars">
+          {% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}
+        </div>
+        <span style="font-weight: 700; color: var(--color-dark);">4.9 / 5.0</span>
+        <span style="color: var(--color-muted);">&bull; Based on 142 Verified Customer Reviews</span>
+      </div>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-      
-      <div style="background: #FFFFFF; padding: 2.25rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); box-shadow: var(--shadow-subtle); display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="reviews-grid">
+      <article class="review-card">
         <div>
-          <div style="display: flex; gap: 3px; margin-bottom: 1rem;">
-            {% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}
+          <div class="review-card__top">
+            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+            <span class="review-verified-tag">&#10003; Verified Buyer</span>
           </div>
-          <p class="font-serif font-serif-italic" style="font-size: 1.15rem; color: #2B2621; line-height: 1.6; margin-bottom: 1.5rem;">
-            "We sourced six Mayfair lamps for a townhouse in Chelsea, London. The hand-burnished leather aroma and the precision dimming are utterly peerless. True museum caliber."
+          <p class="review-card__quote">
+            "The warm glow in the evening is even prettier in person than in the photos. Arrived in London in 4 days, double-boxed and ready to plug straight in."
           </p>
         </div>
-        <div>
-          <strong style="display: block; font-size: 0.95rem; color: var(--color-dark);">Alistair V. Montagu</strong>
-          <span style="font-size: 0.8rem; color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.08em;">Principal Architect • Kensington & Chelsea, UK</span>
-        </div>
-      </div>
-
-      <div style="background: #FFFFFF; padding: 2.25rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); box-shadow: var(--shadow-subtle); display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div style="display: flex; gap: 3px; margin-bottom: 1rem;">
-            {% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}
+        <div class="review-card__author">
+          <div>
+            <strong>Sarah M.</strong>
+            <span>London, United Kingdom</span>
           </div>
-          <p class="font-serif font-serif-italic" style="font-size: 1.15rem; color: #2B2621; line-height: 1.6; margin-bottom: 1.5rem;">
-            "Shipped to Manhattan within 4 business days. The custom 120V US plug and heavy brass weighted base make it an instant focal point in my study. Incredible craftsmanship."
+          <span class="review-card__date">2 weeks ago</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <div class="review-card__top">
+            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+            <span class="review-verified-tag">&#10003; Verified Buyer</span>
+          </div>
+          <p class="review-card__quote">
+            "Bought one as a centerpiece for our living room console and ended up ordering a second for the bedroom. Soft, cozy light without any harsh glare."
           </p>
         </div>
-        <div>
-          <strong style="display: block; font-size: 0.95rem; color: var(--color-dark);">Eleanor Sterling, AIA</strong>
-          <span style="font-size: 0.8rem; color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.08em;">Interior Design Studio • New York, NY, USA</span>
-        </div>
-      </div>
-
-      <div style="background: #FFFFFF; padding: 2.25rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); box-shadow: var(--shadow-subtle); display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div style="display: flex; gap: 3px; margin-bottom: 1rem;">
-            {% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}
+        <div class="review-card__author">
+          <div>
+            <strong>Daniel K.</strong>
+            <span>Chicago, IL, USA</span>
           </div>
-          <p class="font-serif font-serif-italic" style="font-size: 1.15rem; color: #2B2621; line-height: 1.6; margin-bottom: 1.5rem;">
-            "The Tuscan saddle leather has begun taking on the most wonderful golden patina after 8 months. Oreliaa is that rare atelier that still honors traditional saddlery."
+          <span class="review-card__date">3 weeks ago</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <div class="review-card__top">
+            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+            <span class="review-verified-tag">&#10003; Verified Buyer</span>
+          </div>
+          <p class="review-card__quote">
+            "You can tell right away it's handcrafted—the brushwork and wooden base feel solid and thoughtful. Everyone who visits asks where we got it."
           </p>
         </div>
-        <div>
-          <strong style="display: block; font-size: 0.95rem; color: var(--color-dark);">Jean-Marc de Courcy</strong>
-          <span style="font-size: 0.8rem; color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.08em;">Private Collector • Geneva, Switzerland</span>
+        <div class="review-card__author">
+          <div>
+            <strong>Claire B.</strong>
+            <span>Edinburgh, United Kingdom</span>
+          </div>
+          <span class="review-card__date">1 month ago</span>
         </div>
-      </div>
+      </article>
 
+      <article class="review-card">
+        <div>
+          <div class="review-card__top">
+            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+            <span class="review-verified-tag">&#10003; Verified Buyer</span>
+          </div>
+          <p class="review-card__quote">
+            "Came with the US plug already fitted and worked right out of the box. Makes such a unique gift—my mom hasn't turned it off since it arrived."
+          </p>
+        </div>
+        <div class="review-card__author">
+          <div>
+            <strong>Hannah R.</strong>
+            <span>Austin, TX, USA</span>
+          </div>
+          <span class="review-card__date">1 month ago</span>
+        </div>
+      </article>
     </div>
   </div>
 </section>

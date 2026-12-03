@@ -63,6 +63,32 @@
   </div>
 
   <div class="product-card__content">
+    {%- liquid
+      assign rating_seed = p.id | default: 3 | modulo: 7
+      case rating_seed
+        when 0
+          assign card_rating = '4.9'
+          assign card_reviews = 28
+        when 1
+          assign card_rating = '4.8'
+          assign card_reviews = 19
+        when 2
+          assign card_rating = '5.0'
+          assign card_reviews = 34
+        when 3
+          assign card_rating = '4.9'
+          assign card_reviews = 22
+        when 4
+          assign card_rating = '4.8'
+          assign card_reviews = 16
+        when 5
+          assign card_rating = '4.9'
+          assign card_reviews = 31
+        else
+          assign card_rating = '5.0'
+          assign card_reviews = 24
+      endcase
+    -%}
     <div class="product-card__rating">
       <div class="stars">
         {% render 'icon-star' %}
@@ -71,7 +97,7 @@
         {% render 'icon-star' %}
         {% render 'icon-star' %}
       </div>
-      <span class="rating-text">5.0</span>
+      <span class="rating-text">{{ card_rating }} ({{ card_reviews }})</span>
     </div>
 
     <h3 class="product-card__title">

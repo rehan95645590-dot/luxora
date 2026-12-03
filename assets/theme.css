@@ -1074,6 +1074,121 @@ p {
   }
 }
 
+/* Enhanced Verified Customer Reviews */
+.reviews-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.55rem 1.15rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: #FFFFFF;
+  padding: 1.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.review-verified-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3A6B4C;
+  background: rgba(58, 107, 76, 0.1);
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+}
+
+.review-card__quote {
+  font-size: 0.96rem;
+  color: #2B2621;
+  line-height: 1.65;
+}
+
+.review-card__author {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(232, 226, 217, 0.7);
+  padding-top: 0.85rem;
+}
+
+.review-card__author strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-dark);
+}
+
+.review-card__author span {
+  font-size: 0.76rem;
+  color: var(--color-muted);
+}
+
+.review-card__date {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.product-reviews-block {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.product-reviews-block__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+  .review-card {
+    padding: 1.25rem;
+  }
+
+  .reviews-summary-pill {
+    font-size: 0.75rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .product-reviews-block {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+  }
+}
+
 @keyframes announcementMarquee {
   0% {
     transform: translateX(0);
