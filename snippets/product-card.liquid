@@ -127,7 +127,7 @@
     {%- liquid
       assign card_subtitle = p.metafields.custom.leather_type
       if card_subtitle == blank and p.description != blank
-        assign card_subtitle = p.description | strip_html | strip_newlines | truncatewords: 10
+        assign card_subtitle = p.description | replace: '</p>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | strip_html | strip_newlines | truncatewords: 10
       endif
       if card_subtitle == blank
         assign card_subtitle = p.type

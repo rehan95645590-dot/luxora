@@ -60,6 +60,15 @@
           {%- liquid
             assign hero_prod = section.settings.hero_product
             if hero_prod == blank
+              for prod in collections['all'].products
+                assign p_title_lower = prod.title | downcase
+                if p_title_lower contains 'forest' or p_title_lower contains 'vase'
+                  assign hero_prod = prod
+                  break
+                endif
+              endfor
+            endif
+            if hero_prod == blank
               assign hero_prod = collections['all'].products[2] | default: collections['all'].products.first
             endif
           -%}
@@ -67,11 +76,11 @@
           <!-- Hero Showcase with Lamp-Only Illumination Animation -->
           <div class="hero-product-frame">
             {%- if section.settings.hero_image != blank -%}
-              <img src="{{ section.settings.hero_image | image_url: width: 1000 }}" alt="{{ section.settings.hero_image.alt | default: hero_prod.title | default: 'The Manhattan Floor Reading Lamp — Product 3' | escape }}" class="hero-product-frame__img">
-            {%- elsif section.settings.hero_product != blank and hero_prod.featured_media != blank -%}
+              <img src="{{ section.settings.hero_image | image_url: width: 1000 }}" alt="{{ section.settings.hero_image.alt | default: hero_prod.title | default: 'Forest Christmas Vase Lamp' | escape }}" class="hero-product-frame__img">
+            {%- elsif hero_prod != blank and hero_prod.featured_media != blank -%}
               <img src="{{ hero_prod.featured_media | image_url: width: 1000 }}" alt="{{ hero_prod.title | escape }}" class="hero-product-frame__img">
             {%- else -%}
-              <img src="{{ 'product-3-thumb.jpg' | asset_url }}" alt="{{ hero_prod.title | default: 'The Manhattan Floor Reading Lamp — Product 3' | escape }}" class="hero-product-frame__img">
+              <img src="{{ 'product-3-thumb.jpg' | asset_url }}" alt="{{ hero_prod.title | default: 'Forest Christmas Vase Lamp' | escape }}" class="hero-product-frame__img">
             {%- endif -%}
             <div class="hero-lamp-halo" aria-hidden="true"></div>
             <div class="hero-lamp-glow" aria-hidden="true"></div>
@@ -79,12 +88,12 @@
 
           <div class="hero-card-meta" style="margin-top: 1.5rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem;">
             <h3 class="font-serif" style="color: #FFFFFF; font-size: 1.35rem;">
-              {{ hero_prod.title | default: 'The Manhattan Floor Reading Lamp' }}
+              {{ hero_prod.title | default: 'Forest Christmas Vase Lamp' }}
             </h3>
             {%- liquid
               assign hero_subtitle = hero_prod.metafields.custom.leather_type
               if hero_subtitle == blank and hero_prod.description != blank
-                assign hero_subtitle = hero_prod.description | strip_html | strip_newlines | truncatewords: 8
+                assign hero_subtitle = hero_prod.description | replace: '</p>', ' ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | strip_html | strip_newlines | truncatewords: 8
               endif
               if hero_subtitle == blank
                 assign hero_subtitle = hero_prod.type | default: 'Handcrafted Ambient Illumination'
