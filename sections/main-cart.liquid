@@ -9,16 +9,16 @@
       <form action="/cart" method="post" class="cart-form">
         <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem;">
           {%- for item in cart.items -%}
-            <div style="display: grid; grid-template-columns: 100px 1fr auto; gap: 1.5rem; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem;">
+            <div class="main-cart__item" style="display: grid; grid-template-columns: 100px 1fr auto; gap: 1.5rem; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem;">
               <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" style="width: 100px; height: 120px; object-fit: cover; border-radius: var(--radius-sm);">
               <div>
                 <h3 style="font-size: 1.15rem; margin-bottom: 0.25rem;">{{ item.product.title }}</h3>
                 <p style="font-size: 0.85rem; color: var(--color-muted); margin-bottom: 0.5rem;">{{ item.variant.title }}</p>
                 <span class="price-item font-medium">{{ item.final_price | money }}</span>
               </div>
-              <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="main-cart__item-actions" style="display: flex; align-items: center; gap: 1rem;">
                 <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width: 60px; padding: 0.5rem; text-align: center; border: 1px solid var(--color-border); border-radius: 3px;">
-                <a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" style="color: var(--color-muted); font-size: 0.85rem;">Remove</a>
+                <a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" style="color: var(--color-muted); font-size: 0.85rem; text-decoration: underline;">Remove</a>
               </div>
             </div>
           {%- endfor -%}

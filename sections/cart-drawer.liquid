@@ -3,55 +3,96 @@
 <div id="cart-drawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping Cart">
   <div class="cart-drawer__header">
     <div>
-      <h3 class="font-serif" style="font-size: 1.4rem;">Your Atelier Selection</h3>
-      <span style="font-size: 0.75rem; color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.1em;">
+      <h3 class="font-serif" style="font-size: 1.3rem;">Your Atelier Selection</h3>
+      <span style="font-size: 0.7rem; color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.1em; display: block;">
         Insured Express International Dispatch
       </span>
     </div>
-    <button class="action-btn" data-cart-drawer-close aria-label="Close cart">
+    <button type="button" class="action-btn" data-cart-drawer-close aria-label="Close cart">
       {% render 'icon-close' %}
     </button>
   </div>
 
-  <div class="cart-drawer__shipping-bar">
-    <div style="display: flex; justify-content: space-between; font-weight: 500;">
-      <span>Complimentary Delivery</span>
-      <span class="text-gold">Unlocked (UK & USA)</span>
-    </div>
-    <div class="shipping-bar-progress">
-      <div class="shipping-bar-progress__fill" style="width: 100%;"></div>
-    </div>
-  </div>
-
-  <div class="cart-drawer__items">
-    <div class="cart-drawer__item">
-      <div class="cart-drawer__item-img" style="background: radial-gradient(circle, #2A241F 0%, #151311 100%); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
-        ⚜
+  <div id="cart-drawer-dynamic" class="cart-drawer__dynamic">
+    <div class="cart-drawer__shipping-bar">
+      <div style="display: flex; justify-content: space-between; font-weight: 500; gap: 0.5rem;">
+        <span>Complimentary Delivery</span>
+        <span class="text-gold">{% if cart.item_count > 0 %}Unlocked (UK &amp; USA){% else %}Included Worldwide{% endif %}</span>
       </div>
-      <div>
-        <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">The Kensington Saddle Lamp</h4>
-        <p style="font-size: 0.78rem; color: var(--color-muted); margin-bottom: 0.5rem;">Saddle Tan Leather • UK 230V Plug</p>
-        <span class="price-item font-medium">$495 USD / £390 GBP</span>
-      </div>
-      <div>
-        <span style="font-size: 0.85rem; font-weight: 600;">Qty: 1</span>
+      <div class="shipping-bar-progress">
+        <div class="shipping-bar-progress__fill" style="width: 100%;"></div>
       </div>
     </div>
-  </div>
 
-  <div class="cart-drawer__footer">
-    <div class="cart-subtotal">
-      <span>Subtotal</span>
-      <span>$495.00 USD</span>
+    <div class="cart-drawer__items">
+      {%- if cart.item_count > 0 -%}
+        {%- for item in cart.items -%}
+          <div class="cart-drawer__item" data-cart-line="{{ forloop.index }}">
+            {%- if item.image != blank -%}
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" class="cart-drawer__item-img">
+            {%- else -%}
+              <div class="cart-drawer__item-img" style="background: radial-gradient(circle, #2A241F 0%, #151311 100%); display: flex; align-items: center; justify-content: center; color: var(--color-gold);">
+                ⚜
+              </div>
+            {%- endif -%}
+
+            <div class="cart-drawer__item-info">
+              <div class="cart-drawer__item-top">
+                <div>
+                  <h4 style="font-size: 1rem; margin-bottom: 0.2rem;">
+                    <a href="{{ item.url }}">{{ item.product.title }}</a>
+                  </h4>
+                  {%- unless item.variant.title contains 'Default' -%}
+                    <p style="font-size: 0.76rem; color: var(--color-muted); margin-bottom: 0.35rem;">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+                </div>
+                <span class="price-item font-medium" style="white-space: nowrap;">{{ item.final_line_price | money }}</span>
+              </div>
+
+              <div class="cart-drawer__item-controls">
+                <div class="cart-qty-control">
+                  <button type="button" class="cart-qty-btn" data-cart-qty-update data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">&minus;</button>
+                  <span class="cart-qty-val">{{ item.quantity }}</span>
+                  <button type="button" class="cart-qty-btn" data-cart-qty-update data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity">+</button>
+                </div>
+
+                <button type="button" class="cart-remove-btn" data-cart-qty-update data-line="{{ forloop.index }}" data-qty="0">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div style="text-align: center; padding: 3rem 1rem;">
+          <div style="font-size: 2rem; color: var(--color-gold); margin-bottom: 0.75rem;">⚜</div>
+          <h4 class="font-serif" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Your Bag is Empty</h4>
+          <p style="font-size: 0.85rem; color: var(--color-muted); margin-bottom: 1.5rem;">
+            Explore our handcrafted lighting collection to add a piece.
+          </p>
+          <a href="/collections/all" class="btn btn--outline-gold" style="color: var(--color-dark); border-color: var(--color-border);" data-cart-drawer-close>
+            Browse Collection
+          </a>
+        </div>
+      {%- endif -%}
     </div>
-    <p style="font-size: 0.78rem; color: var(--color-muted); margin-bottom: 1.25rem; line-height: 1.5;">
-      Taxes, duties, and insured worldwide delivery calculated at checkout.
-    </p>
 
-    <a href="/checkout" class="btn btn--primary w-full" style="width: 100%; padding: 1.15rem 1rem;">
-      Proceed to Secure Checkout
-      {% render 'icon-arrow' %}
-    </a>
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-drawer__footer">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 0.9rem; line-height: 1.45;">
+          Taxes, duties, and insured worldwide delivery calculated at checkout.
+        </p>
+
+        <a href="/checkout" class="btn btn--primary w-full cart-checkout-btn">
+          <span>Proceed to Secure Checkout</span>
+          {% render 'icon-arrow' %}
+        </a>
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
