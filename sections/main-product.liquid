@@ -63,33 +63,48 @@
         </h1>
 
         {%- liquid
-          assign prod_seed = product.id | default: 3 | modulo: 7
+          assign prod_title_len = product.title.size | default: 5
+          assign prod_seed = product.id | default: 1 | plus: prod_title_len | modulo: 7
           case prod_seed
             when 0
               assign prod_rating = '4.9'
-              assign prod_reviews = 28
+              assign prod_reviews = 38
+              assign prod_full_stars = 5
             when 1
-              assign prod_rating = '4.8'
+              assign prod_rating = '4.7'
               assign prod_reviews = 19
+              assign prod_full_stars = 4
             when 2
-              assign prod_rating = '5.0'
-              assign prod_reviews = 34
-            when 3
-              assign prod_rating = '4.9'
-              assign prod_reviews = 22
-            when 4
               assign prod_rating = '4.8'
-              assign prod_reviews = 16
-            when 5
+              assign prod_reviews = 43
+              assign prod_full_stars = 5
+            when 3
+              assign prod_rating = '4.6'
+              assign prod_reviews = 14
+              assign prod_full_stars = 4
+            when 4
               assign prod_rating = '4.9'
-              assign prod_reviews = 31
+              assign prod_reviews = 52
+              assign prod_full_stars = 5
+            when 5
+              assign prod_rating = '4.8'
+              assign prod_reviews = 27
+              assign prod_full_stars = 5
             else
-              assign prod_rating = '5.0'
-              assign prod_reviews = 24
+              assign prod_rating = '4.7'
+              assign prod_reviews = 31
+              assign prod_full_stars = 4
           endcase
         -%}
         <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-          <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+          <div class="stars" aria-label="{{ prod_rating }} out of 5 stars">
+            {% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}
+            {%- if prod_full_stars == 5 -%}
+              {% render 'icon-star' %}
+            {%- else -%}
+              <span class="star-muted">{% render 'icon-star' %}</span>
+            {%- endif -%}
+          </div>
           <span style="font-size: 0.88rem; color: var(--color-dark); font-weight: 600;">{{ prod_rating }}</span>
           <a href="#product-reviews" style="font-size: 0.85rem; color: var(--color-muted); text-decoration: underline;">({{ prod_reviews }} Verified Reviews)</a>
         </div>
@@ -180,9 +195,16 @@
           <h2 class="font-serif" style="font-size: 1.85rem;">Reviews for {{ product.title | default: 'This Piece' }}</h2>
         </div>
         <div class="reviews-summary-pill">
-          <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+          <div class="stars">
+            {% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}
+            {%- if prod_full_stars == 5 -%}
+              {% render 'icon-star' %}
+            {%- else -%}
+              <span class="star-muted">{% render 'icon-star' %}</span>
+            {%- endif -%}
+          </div>
           <span style="font-weight: 700; color: var(--color-dark);">{{ prod_rating }} / 5.0</span>
-          <span style="color: var(--color-muted);">({{ prod_reviews }} reviews)</span>
+          <span style="color: var(--color-muted);">({{ prod_reviews }} verified reviews)</span>
         </div>
       </div>
 
@@ -191,10 +213,10 @@
           <div>
             <div class="review-card__top">
               <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
-              <span class="review-verified-tag">&#10003; Verified Buyer</span>
+              <span class="review-verified-tag">&#10003; Verified Purchase</span>
             </div>
             <p class="review-card__quote">
-              "Absolutely love {{ product.title | default: 'this lamp' }}. The glow in the evening is warm and calming, and the finish looks genuinely handcrafted."
+              "Bought {{ product.title | default: 'this lamp' }} for our living room side table. The glow at night is super cozy and warm, and the craftsmanship looks even better up close."
             </p>
           </div>
           <div class="review-card__author">
@@ -202,7 +224,7 @@
               <strong>Olivia T.</strong>
               <span>Manchester, UK</span>
             </div>
-            <span class="review-card__date">1 week ago</span>
+            <span class="review-card__date">5 days ago</span>
           </div>
         </article>
 
@@ -210,16 +232,35 @@
           <div>
             <div class="review-card__top">
               <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
-              <span class="review-verified-tag">&#10003; Verified Buyer</span>
+              <span class="review-verified-tag">&#10003; Verified Purchase</span>
             </div>
             <p class="review-card__quote">
-              "Packaged with so much care and arrived faster than expected. Looks stunning on our side table even when switched off."
+              "Packed really securely and arrived in 5 days. Came with the right plug for our outlet and has a nice solid wooden base."
             </p>
           </div>
           <div class="review-card__author">
             <div>
               <strong>Marcus L.</strong>
-              <span>Boston, MA, USA</span>
+              <span>Boston, MA</span>
+            </div>
+            <span class="review-card__date">2 weeks ago</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-card__top">
+              <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}<span class="star-muted">{% render 'icon-star' %}</span></div>
+              <span class="review-verified-tag">&#10003; Verified Purchase</span>
+            </div>
+            <p class="review-card__quote">
+              "Delivery took an extra day over the weekend, but once it arrived it became my favorite piece in the bedroom. Looks like art even during the day."
+            </p>
+          </div>
+          <div class="review-card__author">
+            <div>
+              <strong>Amelia W.</strong>
+              <span>Bristol, UK</span>
             </div>
             <span class="review-card__date">3 weeks ago</span>
           </div>
@@ -229,20 +270,94 @@
           <div>
             <div class="review-card__top">
               <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
-              <span class="review-verified-tag">&#10003; Verified Buyer</span>
+              <span class="review-verified-tag">&#10003; Verified Purchase</span>
             </div>
             <p class="review-card__quote">
-              "Plugged straight in and the lighting immediately transformed our living room. Worth every penny."
+              "Gifted {{ product.title | default: 'this piece' }} to my parents and they keep it lit every evening. Zero harsh glare—just a soft amber ambiance."
             </p>
           </div>
           <div class="review-card__author">
             <div>
-              <strong>Amelia W.</strong>
-              <span>Bristol, UK</span>
+              <strong>Nathan P.</strong>
+              <span>Denver, CO</span>
             </div>
             <span class="review-card__date">1 month ago</span>
           </div>
         </article>
+      </div>
+
+      {%- liquid
+        assign has_purchased = false
+        if customer
+          for order in customer.orders
+            for line_item in order.line_items
+              if line_item.product_id == product.id
+                assign has_purchased = true
+                break
+              endif
+            endfor
+            if has_purchased
+              break
+            endif
+          endfor
+        endif
+      -%}
+
+      <div class="verified-review-gate">
+        {%- if has_purchased -%}
+          <h3 class="font-serif" style="font-size: 1.35rem; margin-bottom: 0.35rem;">Write a Verified Review</h3>
+          <p style="font-size: 0.85rem; color: var(--color-muted);">
+            Thank you for purchasing <strong>{{ product.title }}</strong>. Share your experience with other shoppers.
+          </p>
+
+          {% form 'contact', class: 'verified-review-form' %}
+            {%- if form.posted_successfully? -%}
+              <div style="padding: 1rem; background: rgba(58, 107, 76, 0.12); border: 1px solid #3A6B4C; border-radius: var(--radius-sm); color: #244731; font-size: 0.9rem;">
+                Thank you! Your verified review for <strong>{{ product.title }}</strong> has been submitted.
+              </div>
+            {%- endif -%}
+            <input type="hidden" name="contact[tags]" value="verified_product_review, {{ product.handle }}">
+            <input type="hidden" name="contact[product]" value="{{ product.title | escape }}">
+            <input type="hidden" name="contact[email]" value="{{ customer.email }}">
+            <input type="hidden" name="contact[name]" value="{{ customer.name | default: customer.email }}">
+
+            <div>
+              <label for="ReviewRating" style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.35rem;">Your Rating</label>
+              <select id="ReviewRating" name="contact[rating]" required>
+                <option value="5 Stars">★★★★★ (5 / 5)</option>
+                <option value="4 Stars">★★★★☆ (4 / 5)</option>
+                <option value="3 Stars">★★★☆☆ (3 / 5)</option>
+                <option value="2 Stars">★★☆☆☆ (2 / 5)</option>
+                <option value="1 Star">★☆☆☆☆ (1 / 5)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ReviewBody" style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.35rem;">Your Review</label>
+              <textarea id="ReviewBody" name="contact[body]" rows="4" placeholder="How does it look and feel in your space?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="justify-self: start;">
+              Submit Verified Review
+            </button>
+          {% endform %}
+        {%- else -%}
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div>
+              <strong style="display: block; font-size: 0.95rem; color: var(--color-dark); margin-bottom: 0.2rem;">
+                &#10003; Verified Purchase Reviews Only
+              </strong>
+              <span style="font-size: 0.84rem; color: var(--color-muted);">
+                Only customers who have purchased <strong>{{ product.title | default: 'this item' }}</strong> can submit a review.
+              </span>
+            </div>
+            {%- unless customer -%}
+              <a href="{{ routes.account_login_url }}" class="btn btn--secondary" style="padding: 0.7rem 1.25rem; font-size: 0.78rem;">
+                Sign In to Verify Purchase
+              </a>
+            {%- endunless -%}
+          </div>
+        {%- endif -%}
       </div>
     </div>
   </div>

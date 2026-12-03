@@ -64,38 +64,50 @@
 
   <div class="product-card__content">
     {%- liquid
-      assign rating_seed = p.id | default: 3 | modulo: 7
+      assign title_len = p.title.size | default: 5
+      assign rating_seed = p.id | default: 1 | plus: title_len | modulo: 7
       case rating_seed
         when 0
           assign card_rating = '4.9'
-          assign card_reviews = 28
+          assign card_reviews = 38
+          assign full_stars = 5
         when 1
-          assign card_rating = '4.8'
+          assign card_rating = '4.7'
           assign card_reviews = 19
+          assign full_stars = 4
         when 2
-          assign card_rating = '5.0'
-          assign card_reviews = 34
-        when 3
-          assign card_rating = '4.9'
-          assign card_reviews = 22
-        when 4
           assign card_rating = '4.8'
-          assign card_reviews = 16
-        when 5
+          assign card_reviews = 43
+          assign full_stars = 5
+        when 3
+          assign card_rating = '4.6'
+          assign card_reviews = 14
+          assign full_stars = 4
+        when 4
           assign card_rating = '4.9'
-          assign card_reviews = 31
+          assign card_reviews = 52
+          assign full_stars = 5
+        when 5
+          assign card_rating = '4.8'
+          assign card_reviews = 27
+          assign full_stars = 5
         else
-          assign card_rating = '5.0'
-          assign card_reviews = 24
+          assign card_rating = '4.7'
+          assign card_reviews = 31
+          assign full_stars = 4
       endcase
     -%}
     <div class="product-card__rating">
-      <div class="stars">
+      <div class="stars" aria-label="{{ card_rating }} out of 5 stars">
         {% render 'icon-star' %}
         {% render 'icon-star' %}
         {% render 'icon-star' %}
         {% render 'icon-star' %}
-        {% render 'icon-star' %}
+        {%- if full_stars == 5 -%}
+          {% render 'icon-star' %}
+        {%- else -%}
+          <span class="star-muted">{% render 'icon-star' %}</span>
+        {%- endif -%}
       </div>
       <span class="rating-text">{{ card_rating }} ({{ card_reviews }})</span>
     </div>

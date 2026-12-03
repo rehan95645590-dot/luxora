@@ -1126,6 +1126,39 @@ p {
   border-radius: 999px;
 }
 
+.star-muted {
+  opacity: 0.28;
+  display: inline-flex;
+}
+
+.verified-review-gate {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #FAF7F2;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.verified-review-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 600px;
+  margin-top: 1rem;
+}
+
+.verified-review-form input,
+.verified-review-form select,
+.verified-review-form textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-dark);
+}
+
 .review-card__quote {
   font-size: 0.96rem;
   color: #2B2621;
