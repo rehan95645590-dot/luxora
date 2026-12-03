@@ -22,8 +22,20 @@
 
     <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));">
       {%- if collection.products.size > 0 -%}
+        {%- assign col_idx = 0 -%}
         {%- for product in collection.products -%}
-          {% render 'product-card', product_card_product: product, product_index: forloop.index %}
+          {%- assign p_search = product.title | append: ' ' | append: product.type | append: ' ' | append: product.tags | join: ' ' | downcase -%}
+          {%- if p_search contains 'christmas' or p_search contains 'santa' or p_search contains 'snowman' or p_search contains 'holiday' -%}
+            {%- assign col_idx = col_idx | plus: 1 -%}
+            {% render 'product-card', product_card_product: product, product_index: col_idx %}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for product in collection.products -%}
+          {%- assign p_search = product.title | append: ' ' | append: product.type | append: ' ' | append: product.tags | join: ' ' | downcase -%}
+          {%- unless p_search contains 'christmas' or p_search contains 'santa' or p_search contains 'snowman' or p_search contains 'holiday' -%}
+            {%- assign col_idx = col_idx | plus: 1 -%}
+            {% render 'product-card', product_card_product: product, product_index: col_idx %}
+          {%- endunless -%}
         {%- endfor -%}
       {%- else -%}
         {% render 'product-card' %}

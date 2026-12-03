@@ -17,8 +17,24 @@
         endif
       -%}
       {%- if selected_collection.products.size > 0 -%}
-        {%- for product in selected_collection.products limit: section.settings.products_to_show -%}
-          {% render 'product-card', product_card_product: product, product_index: forloop.index %}
+        {%- assign rendered_count = 0 -%}
+        {%- for product in selected_collection.products -%}
+          {%- assign p_search = product.title | append: ' ' | append: product.type | append: ' ' | append: product.tags | join: ' ' | downcase -%}
+          {%- if p_search contains 'christmas' or p_search contains 'santa' or p_search contains 'snowman' or p_search contains 'holiday' -%}
+            {%- if rendered_count < section.settings.products_to_show -%}
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+              {% render 'product-card', product_card_product: product, product_index: rendered_count %}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for product in selected_collection.products -%}
+          {%- assign p_search = product.title | append: ' ' | append: product.type | append: ' ' | append: product.tags | join: ' ' | downcase -%}
+          {%- unless p_search contains 'christmas' or p_search contains 'santa' or p_search contains 'snowman' or p_search contains 'holiday' -%}
+            {%- if rendered_count < section.settings.products_to_show -%}
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+              {% render 'product-card', product_card_product: product, product_index: rendered_count %}
+            {%- endif -%}
+          {%- endunless -%}
         {%- endfor -%}
       {%- else -%}
         <!-- Curated Leather Lamps (Products 1-6) -->
