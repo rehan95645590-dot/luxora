@@ -153,14 +153,14 @@
           </div>
 
           <!-- Quantity & Add to Cart -->
-          <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
-            <div style="display: flex; align-items: center; border: 1px solid var(--color-border); border-radius: 3px; background: #FFF; width: 110px;">
+          <div class="product-actions-row" style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+            <div class="product-qty-box" style="display: flex; align-items: center; border: 1px solid var(--color-border); border-radius: 3px; background: #FFF; width: 110px;">
               <button type="button" style="border: none; background: none; width: 32px; height: 100%; cursor: pointer;" onclick="const q=this.nextElementSibling; if(q.value>1)q.value--;">-</button>
               <input type="number" name="quantity" value="1" min="1" style="width: 44px; text-align: center; border: none; outline: none; font-weight: 600;">
               <button type="button" style="border: none; background: none; width: 32px; height: 100%; cursor: pointer;" onclick="const q=this.previousElementSibling; q.value++;">+</button>
             </div>
 
-            <button type="submit" class="btn btn--primary" style="flex-grow: 1; padding: 1.15rem 2rem;">
+            <button type="submit" class="btn btn--primary product-atc-btn" style="flex-grow: 1; padding: 1.15rem 2rem;">
               <span>Acquire Handcrafted Piece</span>
               {% render 'icon-arrow' %}
             </button>
