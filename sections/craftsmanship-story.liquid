@@ -24,39 +24,55 @@
       <!-- Narrative Column -->
       <div>
         <span class="eyebrow" style="color: var(--color-gold);">{{ section.settings.eyebrow }}</span>
-        <h2 class="font-serif" style="color: #FFFFFF; margin-bottom: 2rem; line-height: 1.2;">
-          {{ section.settings.heading }}
+        <h2 class="font-serif" style="color: #FFFFFF; margin-bottom: 1.5rem; line-height: 1.2;">
+          How Every Oreliaa Lamp Is Handcrafted
         </h2>
         
-        <blockquote style="border-left: 2px solid var(--color-gold); padding-left: 1.5rem; margin-bottom: 2rem; font-style: italic; color: #E0D7CB; font-size: 1.25rem; font-family: var(--font-heading);">
-          "{{ section.settings.story_quote }}"
+        <blockquote style="border-left: 2px solid var(--color-gold); padding-left: 1.5rem; margin-bottom: 1.75rem; font-style: italic; color: #E0D7CB; font-size: 1.2rem; font-family: var(--font-heading);">
+          "Each piece begins as raw natural material and takes days of patient handwork before it ever casts its first warm glow."
         </blockquote>
 
-        <p style="color: #B2A89A; margin-bottom: 2.5rem; line-height: 1.8;">
-          {{ section.settings.story_body }}
+        <p style="color: #B2A89A; margin-bottom: 2rem; line-height: 1.8;">
+          Every Oreliaa lamp is shaped, hand-painted, and assembled in small studio batches—never mass-printed on a factory line. Artisans layer translucent pigments onto natural textured parchment and cured hide over solid turned hardwood bases, so when the warm 2700K LED switches on, every brushstroke and silhouette comes alive from within.
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
           <div>
-            <h4 style="color: var(--color-gold); font-size: 1.05rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em;">
-              Natural Patina
+            <h4 style="color: var(--color-gold); font-size: 0.95rem; margin-bottom: 0.45rem; text-transform: uppercase; letter-spacing: 0.08em;">
+              1. Hand-Painted Detail
             </h4>
-            <p style="color: #A09789; font-size: 0.88rem; line-height: 1.6;">
-              Untreated with toxic synthetics. Our hides deepen with rich golden honey hues over time.
+            <p style="color: #A09789; font-size: 0.86rem; line-height: 1.6;">
+              Multi-layer brushwork creates depth—glowing softly at night while looking like a sculptural art piece by day.
             </p>
           </div>
           <div>
-            <h4 style="color: var(--color-gold); font-size: 1.05rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em;">
-              Heirloom Electric Assemblies
+            <h4 style="color: var(--color-gold); font-size: 0.95rem; margin-bottom: 0.45rem; text-transform: uppercase; letter-spacing: 0.08em;">
+              2. Solid Turned Wood Base
             </h4>
-            <p style="color: #A09789; font-size: 0.88rem; line-height: 1.6;">
-              Silk-wrapped twisted cords and warm 2700K museum-grade LED illumination.
+            <p style="color: #A09789; font-size: 0.86rem; line-height: 1.6;">
+              Each shade rests on a weighted, hand-stained hardwood plinth for stability and timeless warmth.
+            </p>
+          </div>
+          <div>
+            <h4 style="color: var(--color-gold); font-size: 0.95rem; margin-bottom: 0.45rem; text-transform: uppercase; letter-spacing: 0.08em;">
+              3. Warm 2700K Optics
+            </h4>
+            <p style="color: #A09789; font-size: 0.86rem; line-height: 1.6;">
+              Fitted with flicker-free, low-heat LED illumination and native UK (230V) or US (120V) plugs.
+            </p>
+          </div>
+          <div>
+            <h4 style="color: var(--color-gold); font-size: 0.95rem; margin-bottom: 0.45rem; text-transform: uppercase; letter-spacing: 0.08em;">
+              4. 48-Hour Light Test
+            </h4>
+            <p style="color: #A09789; font-size: 0.86rem; line-height: 1.6;">
+              Every lamp is inspected, glow-tested, and double-boxed in custom foam before insured dispatch.
             </p>
           </div>
         </div>
 
-        <a href="{{ section.settings.button_link | default: '#story' }}" class="btn btn--outline-gold">
-          {{ section.settings.button_text }}
+        <a href="/collections/all" class="btn btn--outline-gold">
+          Explore All Handcrafted Lamps
           {% render 'icon-arrow' %}
         </a>
       </div>
