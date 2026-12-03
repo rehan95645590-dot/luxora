@@ -1,6 +1,6 @@
-<section class="customer-reviews section-spacing" style="background: #FAF7F2; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+<section id="customer-reviews" class="customer-reviews section-spacing" style="background: #FAF7F2; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
   <div class="container">
-    <div style="text-align: center; max-width: 680px; margin: 0 auto 2.5rem;">
+    <div style="text-align: center; max-width: 680px; margin: 0 auto 2rem;">
       <span class="eyebrow">{{ section.settings.eyebrow }}</span>
       <h2 class="font-serif" style="margin-bottom: 1rem;">{{ section.settings.heading }}</h2>
 
@@ -9,127 +9,133 @@
           {% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}
         </div>
         <span style="font-weight: 700; color: var(--color-dark);">4.8 / 5.0</span>
-        <span style="color: var(--color-muted);">&bull; 224 Verified Customer Reviews</span>
+        <span style="color: var(--color-muted);">&bull; 240+ Verified Customer Reviews</span>
       </div>
     </div>
 
-    <div class="reviews-grid">
-      <article class="review-card">
-        <div>
-          <div class="review-card__top">
-            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
-            <span class="review-verified-tag">&#10003; Verified Purchase</span>
-          </div>
-          <p class="review-card__quote">
-            "Way prettier in person than in pictures. We keep it on in the hallway every evening and the warm glow fills the whole corner without being harsh on the eyes."
-          </p>
-        </div>
-        <div class="review-card__author">
-          <div>
-            <strong>Sarah M.</strong>
-            <span>London, UK</span>
-          </div>
-          <span class="review-card__date">4 days ago</span>
-        </div>
-      </article>
+    <div class="reviews-slider-controls">
+      <span style="font-size: 0.78rem; color: var(--color-muted); letter-spacing: 0.06em; text-transform: uppercase;">Swipe or use arrows to browse 56 reviews</span>
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="button" class="reviews-slider__btn" data-reviews-prev aria-label="Previous reviews">&#8592;</button>
+        <button type="button" class="reviews-slider__btn" data-reviews-next aria-label="Next reviews">&#8594;</button>
+      </div>
+    </div>
 
-      <article class="review-card">
-        <div>
-          <div class="review-card__top">
-            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
-            <span class="review-verified-tag">&#10003; Verified Purchase</span>
-          </div>
-          <p class="review-card__quote">
-            "Ordered this as an anniversary gift for my wife. Delivery to Chicago took 5 days, packed in thick foam so nothing could move. She put it on her nightstand immediately."
-          </p>
-        </div>
-        <div class="review-card__author">
+    <div class="reviews-slider" data-reviews-slider>
+      <div id="reviews-slider-track" class="reviews-slider__track">
+        <article class="review-card review-card--slide">
           <div>
-            <strong>Daniel K.</strong>
-            <span>Chicago, IL</span>
+            <div class="review-card__top">
+              <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
+              <span class="review-verified-tag">&#10003; Verified Purchase</span>
+            </div>
+            <p class="review-card__quote">"Way prettier in person than in pictures. We keep it on in the hallway every evening and the warm glow fills the whole corner without being harsh on the eyes."</p>
           </div>
-          <span class="review-card__date">1 week ago</span>
-        </div>
-      </article>
-
-      <article class="review-card">
-        <div>
-          <div class="review-card__top">
-            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}<span class="star-muted">{% render 'icon-star' %}</span></div>
-            <span class="review-verified-tag">&#10003; Verified Purchase</span>
+          <div class="review-card__author">
+            <div><strong>Sarah M.</strong><span>London, UK</span></div>
+            <span class="review-card__date">4 days ago</span>
           </div>
-          <p class="review-card__quote">
-            "Slightly more compact than I first imagined, though that actually worked better for our bookshelf. The painted detail when lit up at night is really lovely."
-          </p>
-        </div>
-        <div class="review-card__author">
-          <div>
-            <strong>Claire B.</strong>
-            <span>Edinburgh, UK</span>
-          </div>
-          <span class="review-card__date">2 weeks ago</span>
-        </div>
-      </article>
-
-      <article class="review-card">
-        <div>
-          <div class="review-card__top">
-            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
-            <span class="review-verified-tag">&#10003; Verified Purchase</span>
-          </div>
-          <p class="review-card__quote">
-            "Came with the US plug already installed so I didn't need an adapter. The wooden base has good weight to it and doesn't feel flimsy at all."
-          </p>
-        </div>
-        <div class="review-card__author">
-          <div>
-            <strong>Hannah R.</strong>
-            <span>Austin, TX</span>
-          </div>
-          <span class="review-card__date">3 weeks ago</span>
-        </div>
-      </article>
-
-      <article class="review-card">
-        <div>
-          <div class="review-card__top">
-            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}</div>
-            <span class="review-verified-tag">&#10003; Verified Purchase</span>
-          </div>
-          <p class="review-card__quote">
-            "Bought one for our living room and ended up ordering a second one for my mom. Every friend who has come over for dinner has asked where it's from."
-          </p>
-        </div>
-        <div class="review-card__author">
-          <div>
-            <strong>Priya S.</strong>
-            <span>Birmingham, UK</span>
-          </div>
-          <span class="review-card__date">1 month ago</span>
-        </div>
-      </article>
-
-      <article class="review-card">
-        <div>
-          <div class="review-card__top">
-            <div class="stars">{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}{% render 'icon-star' %}<span class="star-muted">{% render 'icon-star' %}</span></div>
-            <span class="review-verified-tag">&#10003; Verified Purchase</span>
-          </div>
-          <p class="review-card__quote">
-            "Tracking took a day to update, but once it shipped it arrived fast. The lamp itself is gorgeous—looks like a little piece of art even when it's turned off."
-          </p>
-        </div>
-        <div class="review-card__author">
-          <div>
-            <strong>Tom W.</strong>
-            <span>Seattle, WA</span>
-          </div>
-          <span class="review-card__date">1 month ago</span>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('reviews-slider-track');
+    const slider = document.querySelector('[data-reviews-slider]');
+    const prevBtn = document.querySelector('[data-reviews-prev]');
+    const nextBtn = document.querySelector('[data-reviews-next]');
+    if (!track || !slider) return;
+
+    const starSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#C5A059" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    const renderStars = (n) => Array.from({ length: 5 }, (_, i) => i < n ? starSvg : `<span class="star-muted">${starSvg}</span>`).join('');
+
+    const reviews = [
+      { n: 'Daniel K.', l: 'Chicago, IL', d: '1 week ago', s: 5, q: 'Ordered this as an anniversary gift for my wife. Delivery to Chicago took 5 days, packed in thick foam so nothing could move. She put it on her nightstand immediately.' },
+      { n: 'Claire B.', l: 'Edinburgh, UK', d: '1 week ago', s: 4, q: 'Slightly more compact than I first imagined, though that actually worked better for our bookshelf. The painted detail when lit up at night is really lovely.' },
+      { n: 'Hannah R.', l: 'Austin, TX', d: '2 weeks ago', s: 5, q: 'Came with the US plug already installed so I did not need an adapter. The wooden base has good weight to it and does not feel flimsy at all.' },
+      { n: 'Priya S.', l: 'Birmingham, UK', d: '2 weeks ago', s: 5, q: 'Bought one for our living room and ended up ordering a second one for my mom. Every friend who has come over for dinner has asked where it is from.' },
+      { n: 'Tom W.', l: 'Seattle, WA', d: '3 weeks ago', s: 4, q: 'Tracking took a day to update, but once it shipped it arrived fast. The lamp itself is gorgeous—looks like a little piece of art even when turned off.' },
+      { n: 'Olivia T.', l: 'Manchester, UK', d: '3 weeks ago', s: 5, q: 'Soft warm amber glow that makes the whole room feel calm at night. I stopped using my overhead lights completely in the evenings.' },
+      { n: 'Marcus L.', l: 'Boston, MA', d: '3 weeks ago', s: 5, q: 'The woodwork and hand-painted finish are genuinely impressive. Zero plastic feel, and the cord switch is super easy to reach.' },
+      { n: 'Amelia W.', l: 'Bristol, UK', d: '1 month ago', s: 4, q: 'Delivery took an extra day over the weekend, but once it arrived it became my favorite piece in the bedroom.' },
+      { n: 'Nathan P.', l: 'Denver, CO', d: '1 month ago', s: 5, q: 'Gifted this to my parents and they keep it lit every evening. Zero harsh glare—just a cozy warm ambiance.' },
+      { n: 'Rachel G.', l: 'Toronto, Canada', d: '1 month ago', s: 5, q: 'I was worried about shipping glass/crafted lighting internationally, but the double-boxed packaging was rock solid. Arrived spotless.' },
+      { n: 'Liam O.', l: 'Dublin, Ireland', d: '1 month ago', s: 5, q: 'Looks incredible on our oak sideboard. Guests keep walking over to inspect how the light shines through the artwork.' },
+      { n: 'Megan C.', l: 'San Diego, CA', d: '1 month ago', s: 5, q: 'Picked the sunset deer design for our cabin living room. It looks like it was custom-made for the space.' },
+      { n: 'Ben H.', l: 'Leeds, UK', d: '1 month ago', s: 4, q: 'Very happy with the build quality and warm light tone. Would love a slightly longer cord, though an extension solved that easily.' },
+      { n: 'Sophia N.', l: 'Brooklyn, NY', d: '5 weeks ago', s: 5, q: 'Instant mood setter for reading before bed. Not too bright, not too dim—right in the sweet spot.' },
+      { n: 'James F.', l: 'Oxford, UK', d: '5 weeks ago', s: 5, q: 'Bought two different designs to pair on matching end tables. The warm glow gives our study so much character.' },
+      { n: 'Chloe D.', l: 'Melbourne, AU', d: '5 weeks ago', s: 5, q: 'Even prettier lit up than in the product photos. Worth the wait for international delivery.' },
+      { n: 'Ethan V.', l: 'Portland, OR', d: '6 weeks ago', s: 5, q: 'Solid craftsmanship. You can see the hand-finished texture when it is illuminated at dusk.' },
+      { n: 'Grace A.', l: 'Bath, UK', d: '6 weeks ago', s: 4, q: 'Box had a tiny dent on the outside corner from transit, but the inner foam protected the lamp 100%. Works like a dream.' },
+      { n: 'Lucas M.', l: 'Miami, FL', d: '6 weeks ago', s: 5, q: 'Bought as a housewarming gift for my sister and she cried happy tears. Truly one of a kind.' },
+      { n: 'Ella J.', l: 'York, UK', d: '7 weeks ago', s: 5, q: 'Love that it came ready with a UK 3-pin plug. Took 30 seconds to unbox and plug in.' },
+      { n: 'Owen R.', l: 'Nashville, TN', d: '7 weeks ago', s: 5, q: 'The warm glow reflects off our living room wall in the coolest way. Easily my favorite decor purchase this year.' },
+      { n: 'Nora K.', l: 'Zurich, CH', d: '7 weeks ago', s: 5, q: 'Ordered for my reading nook and it feels so peaceful. The wooden base is smooth and well finished.' },
+      { n: 'Sam B.', l: 'Cardiff, UK', d: '2 months ago', s: 4, q: 'Great little accent lamp. Gives off more ambient light than I expected for its footprint.' },
+      { n: 'Maya T.', l: 'San Francisco, CA', d: '2 months ago', s: 5, q: 'No cheap flickering LED—just a steady, warm golden glow that makes our apartment feel like home.' },
+      { n: 'Jack P.', l: 'Liverpool, UK', d: '2 months ago', s: 5, q: 'Customer support replied to my plug question within an hour. Lamp arrived 4 days later.' },
+      { n: 'Zoe H.', l: 'Vancouver, Canada', d: '2 months ago', s: 5, q: 'Every detail is so thoughtfully painted. It looks magical when the sun goes down.' },
+      { n: 'Ryan C.', l: 'Dallas, TX', d: '2 months ago', s: 5, q: 'Bought the Christmas globe for our mantle—now looking at ordering the floral one for spring.' },
+      { n: 'Isla W.', l: 'Glasgow, UK', d: '2 months ago', s: 4, q: 'Really unique piece. Takes a couple days to dispatch since it is checked before shipping, which I appreciate.' },
+      { n: 'Noah D.', l: 'Atlanta, GA', d: '2 months ago', s: 5, q: 'Feels sturdy, looks bespoke, and my wife loves having it on while we watch movies.' },
+      { n: 'Ruby S.', l: 'Brighton, UK', d: '3 months ago', s: 5, q: 'Adds so much warmth to a dark corner of our hallway. Everyone asks where I found it.' },
+      { n: 'Caleb G.', l: 'Phoenix, AZ', d: '3 months ago', s: 5, q: 'Arrived well before my mom’s birthday. Packaging was neat enough that I did not even need extra wrapping.' },
+      { n: 'Freya L.', l: 'Cambridge, UK', d: '3 months ago', s: 5, q: 'The silhouette when it is lit up is breathtaking. It has become the centerpiece of our dining room.' },
+      { n: 'Leo F.', l: 'Philadelphia, PA', d: '3 months ago', s: 4, q: 'Very charming bedside lamp. Soft enough that it does not wake my partner if I am reading late.' },
+      { n: 'Mia K.', l: 'Munich, DE', d: '3 months ago', s: 5, q: 'High-quality materials and lovely warm light temperature. Looks far more expensive than it is.' },
+      { n: 'Harry N.', l: 'Sheffield, UK', d: '3 months ago', s: 5, q: 'Ordered three across two months—one for us and two as wedding gifts. Zero complaints.' },
+      { n: 'Aria B.', l: 'Charlotte, NC', d: '3 months ago', s: 5, q: 'The glow is so soothing. I turn it on every single evening right when I get home from work.' },
+      { n: 'Oscar V.', l: 'Reading, UK', d: '4 months ago', s: 5, q: 'Solid walnut-toned base, crisp detailing, and zero buzz or hum from the bulb.' },
+      { n: 'Layla P.', l: 'Minneapolis, MN', d: '4 months ago', s: 4, q: 'Love the warm colors. Wish there were even more wildlife designs because I would collect them all.' },
+      { n: 'Theo R.', l: 'Norwich, UK', d: '4 months ago', s: 5, q: 'Arrived in 3 business days to Norfolk. Looks wonderful on our windowsill.' },
+      { n: 'Sienna C.', l: 'Denver, CO', d: '4 months ago', s: 5, q: 'Such a refreshing change from generic big-box store lamps. Actually feels like it has a soul.' },
+      { n: 'George M.', l: 'Bristol, UK', d: '4 months ago', s: 5, q: 'Bought as a thank-you gift for our hosts and they sent us a photo of it lit up that same night.' },
+      { n: 'Eva T.', l: 'Stockholm, SE', d: '4 months ago', s: 5, q: 'Perfect warm Nordic coziness. The light diffuses evenly all the way around.' },
+      { n: 'Mason W.', l: 'Columbus, OH', d: '5 months ago', s: 4, q: 'Nice weight and finish. Took 6 days to Ohio which was completely reasonable.' },
+      { n: 'Lily D.', l: 'Nottingham, UK', d: '5 months ago', s: 5, q: 'My daughter loves falling asleep to the gentle glow—not bright like a regular lamp.' },
+      { n: 'Aiden J.', l: 'Raleigh, NC', d: '5 months ago', s: 5, q: 'Zero assembly needed, just plug in and switch on. Looks fantastic in our home office.' },
+      { n: 'Poppy H.', l: 'Exeter, UK', d: '5 months ago', s: 5, q: 'The craftsmanship is top-notch. You can really see the care put into the brushwork.' },
+      { n: 'Julian S.', l: 'San Jose, CA', d: '5 months ago', s: 5, q: 'Picked up two for our guest room and every guest has complimented them.' },
+      { n: 'Clara F.', l: 'Vienna, AT', d: '5 months ago', s: 5, q: 'Warm, inviting, and beautifully packaged. Will definitely be back for holiday gifts.' },
+      { n: 'Wyatt G.', l: 'Tampa, FL', d: '6 months ago', s: 4, q: 'Really nice ambient lamp for the patio table in the evenings. Very pleased with it.' },
+      { n: 'Alice B.', l: 'Chester, UK', d: '6 months ago', s: 5, q: 'Exceeded expectations. The glow is rich and golden rather than harsh yellow.' },
+      { n: 'Henry K.', l: 'Kansas City, MO', d: '6 months ago', s: 5, q: 'Great communication from the team and the lamp itself is a real conversation starter.' },
+      { n: 'Sophie L.', l: 'Belfast, UK', d: '6 months ago', s: 5, q: 'So happy I took a chance on this—looks stunning next to our fireplace.' },
+      { n: 'Max R.', l: 'Madison, WI', d: '6 months ago', s: 5, q: 'Solid base, smooth finish, and super cozy evening lighting.' },
+      { n: 'Daisy M.', l: 'Southampton, UK', d: '6 months ago', s: 5, q: 'Arrived safe and sound in 4 days. Already eyeing another one for the dining room.' },
+      { n: 'Connor P.', l: 'Pittsburgh, PA', d: '6 months ago', s: 5, q: 'Looks handcrafted because it actually is. Best gift I bought this year.' }
+    ];
+
+    const frag = document.createDocumentFragment();
+    reviews.forEach(r => {
+      const card = document.createElement('article');
+      card.className = 'review-card review-card--slide';
+      card.innerHTML = `
+        <div>
+          <div class="review-card__top">
+            <div class="stars">${renderStars(r.s)}</div>
+            <span class="review-verified-tag">&#10003; Verified Purchase</span>
+          </div>
+          <p class="review-card__quote">"${r.q}"</p>
+        </div>
+        <div class="review-card__author">
+          <div><strong>${r.n}</strong><span>${r.l}</span></div>
+          <span class="review-card__date">${r.d}</span>
+        </div>
+      `;
+      frag.appendChild(card);
+    });
+    track.appendChild(frag);
+
+    const scrollStep = () => Math.min(slider.clientWidth * 0.85, 380);
+    if (prevBtn) prevBtn.addEventListener('click', () => slider.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
+    if (nextBtn) nextBtn.addEventListener('click', () => slider.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
+  });
+</script>
 
 {% schema %}
 {

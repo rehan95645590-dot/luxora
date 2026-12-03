@@ -101,7 +101,11 @@
           assign full_stars = 4
       endcase
     -%}
-    <div class="product-card__rating">
+    {%- assign reviews_href = '#customer-reviews' -%}
+    {%- unless template.name == 'index' -%}
+      {%- assign reviews_href = '/#customer-reviews' -%}
+    {%- endunless -%}
+    <a href="{{ reviews_href }}" class="product-card__rating product-card__rating--link" aria-label="Read customer reviews ({{ card_rating }} out of 5)">
       <div class="stars" aria-label="{{ card_rating }} out of 5 stars">
         {% render 'icon-star' %}
         {% render 'icon-star' %}
@@ -114,7 +118,7 @@
         {%- endif -%}
       </div>
       <span class="rating-text">{{ card_rating }} ({{ card_reviews }})</span>
-    </div>
+    </a>
 
     <h3 class="product-card__title">
       <a href="{{ p.url }}">{{ p.title | default: "Hand-Stitched Saddle Desk Lamp" }}</a>
