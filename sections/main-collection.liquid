@@ -23,7 +23,7 @@
     <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));">
       {%- if collection.products.size > 0 -%}
         {%- for product in collection.products -%}
-          {% render 'product-card', product_card_product: product %}
+          {% render 'product-card', product_card_product: product, product_index: forloop.index %}
         {%- endfor -%}
       {%- else -%}
         {% render 'product-card' %}

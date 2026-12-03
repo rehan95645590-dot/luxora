@@ -64,30 +64,34 @@
 
   <div class="product-card__content">
     {%- liquid
-      assign title_len = p.title.size | default: 5
-      assign rating_seed = p.id | default: 1 | plus: title_len | modulo: 7
+      if product_index != blank
+        assign rating_seed = product_index | modulo: 7
+      else
+        assign title_len = p.title.size | default: 5
+        assign rating_seed = p.id | default: 1 | plus: title_len | modulo: 7
+      endif
       case rating_seed
-        when 0
+        when 1
           assign card_rating = '4.9'
           assign card_reviews = 38
           assign full_stars = 5
-        when 1
+        when 2
           assign card_rating = '4.7'
           assign card_reviews = 19
           assign full_stars = 4
-        when 2
+        when 3
           assign card_rating = '4.8'
           assign card_reviews = 43
           assign full_stars = 5
-        when 3
+        when 4
           assign card_rating = '4.6'
           assign card_reviews = 14
           assign full_stars = 4
-        when 4
+        when 5
           assign card_rating = '4.9'
           assign card_reviews = 52
           assign full_stars = 5
-        when 5
+        when 6
           assign card_rating = '4.8'
           assign card_reviews = 27
           assign full_stars = 5
