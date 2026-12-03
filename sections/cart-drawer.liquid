@@ -17,7 +17,7 @@
     <div class="cart-drawer__shipping-bar">
       <div style="display: flex; justify-content: space-between; font-weight: 500; gap: 0.5rem;">
         <span>Complimentary Delivery</span>
-        <span class="text-gold">{% if cart.item_count > 0 %}Unlocked (UK &amp; USA){% else %}Included Worldwide{% endif %}</span>
+        <span class="text-gold">{% if cart.item_count > 0 %}Unlocked (UK Express){% else %}Included Across UK{% endif %}</span>
       </div>
       <div class="shipping-bar-progress">
         <div class="shipping-bar-progress__fill" style="width: 100%;"></div>
@@ -84,7 +84,7 @@
           <span>{{ cart.total_price | money }}</span>
         </div>
         <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 0.9rem; line-height: 1.45;">
-          Taxes, duties, and insured worldwide delivery calculated at checkout.
+          Taxes and complimentary UK delivery calculated at checkout.
         </p>
 
         <a href="/checkout" class="btn btn--primary w-full cart-checkout-btn">
