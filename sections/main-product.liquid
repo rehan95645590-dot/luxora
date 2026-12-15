@@ -221,7 +221,7 @@
                 <span class="review-verified-tag">&#10003; Verified Purchase</span>
               </div>
               <p class="review-card__quote">
-                "Bought {{ product.title | default: 'this lamp' }} for our living room side table. The glow at night is super cozy and warm, and the craftsmanship looks even better up close."
+                "Looks even nicer lit up at night. Put it on our living room side table and it gives off a really cosy warm light."
               </p>
             </div>
             <div class="review-card__author">
@@ -229,7 +229,7 @@
                 <strong>Olivia T.</strong>
                 <span>Manchester, UK</span>
               </div>
-              <span class="review-card__date">5 days ago</span>
+              <span class="review-card__date">3 days ago</span>
             </div>
           </article>
         </div>
@@ -251,57 +251,57 @@
           const renderStars = (n) => Array.from({ length: 5 }, (_, i) => i < n ? starSvg : `<span class="star-muted">${starSvg}</span>`).join('');
 
           const pool = [
-            { n: 'Marcus L.', l: 'London, UK', d: '1 week ago', s: 5, q: `Packed really securely and arrived in 3 days. Came with the UK 3-pin plug ready to go and has a nice solid wooden base.` },
-            { n: 'Amelia W.', l: 'Bristol, UK', d: '2 weeks ago', s: 4, q: `Delivery took an extra day over the weekend, but once ${prodTitle} arrived it became my favourite piece in the bedroom.` },
-            { n: 'Nathan P.', l: 'Edinburgh, UK', d: '2 weeks ago', s: 5, q: `Gifted ${prodTitle} to my parents and they keep it lit every evening. Zero harsh glare—just a soft amber ambiance.` },
-            { n: 'Sarah M.', l: 'Guildford, UK', d: '3 weeks ago', s: 5, q: `Even prettier in person than in photos. The warm light fills the hallway corner without feeling too bright.` },
-            { n: 'Daniel K.', l: 'Leeds, UK', d: '3 weeks ago', s: 5, q: `Ordered ${prodTitle} as an anniversary gift. Double-boxed in thick foam and arrived spotless.` },
-            { n: 'Claire B.', l: 'Oxford, UK', d: '1 month ago', s: 4, q: `Slightly more compact than I first pictured, which actually suited our bookshelf even better. Love the hand-painted detail.` },
-            { n: 'Hannah R.', l: 'Bath, UK', d: '1 month ago', s: 5, q: `Ready to plug straight into a UK socket out of the box. Looks like a little piece of art even when switched off.` },
-            { n: 'Priya S.', l: 'Birmingham, UK', d: '1 month ago', s: 5, q: `Bought ${prodTitle} for our living room and ended up ordering a second lamp for my mum. Everyone asks where it is from.` },
-            { n: 'Tom W.', l: 'York, UK', d: '5 weeks ago', s: 4, q: `Tracking took a day to update, then arrived quickly. Solid craftsmanship and lovely warm evening glow.` },
-            { n: 'Chloe D.', l: 'Cambridge, UK', d: '5 weeks ago', s: 5, q: `I stopped using our harsh ceiling light at night. ${prodTitle} sets the calmest mood for reading before bed.` },
-            { n: 'James F.', l: 'Cardiff, UK', d: '6 weeks ago', s: 5, q: `The wooden plinth feels weighty and stable, and the cord switch is easy to reach from the sofa.` },
-            { n: 'Ella J.', l: 'Brighton, UK', d: '6 weeks ago', s: 5, q: `You can tell it is hand-finished—when the warm bulb lights up at dusk, every detail comes alive.` },
-            { n: 'Liam O.', l: 'Liverpool, UK', d: '7 weeks ago', s: 5, q: `Looks stunning on our oak sideboard. Guests keep walking over to see how the light shines through.` },
-            { n: 'Grace A.', l: 'Norwich, UK', d: '2 months ago', s: 4, q: `Outer box had a small transit scuff, but the inner foam protected ${prodTitle} 100%. Works like a dream.` },
-            { n: 'Owen R.', l: 'Sheffield, UK', d: '2 months ago', s: 5, q: `No flickering or buzzing at all—just a steady, golden glow that makes the room feel warm.` },
-            { n: 'Ruby S.', l: 'Exeter, UK', d: '2 months ago', s: 5, q: `Adds so much warmth to a dark corner of our lounge. Easily my favourite home purchase this year.` },
-            { n: 'Jack P.', l: 'Reading, UK', d: '3 months ago', s: 5, q: `Customer support answered my question quickly and ${prodTitle} arrived two days later.` },
-            { n: 'Freya L.', l: 'Chester, UK', d: '3 months ago', s: 5, q: `The silhouette when lit up is gorgeous. It has become the centerpiece of our dining room.` },
-            { n: 'Harry N.', l: 'Nottingham, UK', d: '3 months ago', s: 5, q: `Ordered a second one as a wedding gift after seeing how good ours looked in the study.` },
-            { n: 'Poppy H.', l: 'Southampton, UK', d: '4 months ago', s: 5, q: `Carefully wrapped, fast UK delivery, and truly unique craftsmanship.` },
-            { n: 'George M.', l: 'Belfast, UK', d: '4 months ago', s: 5, q: `Bought as a housewarming gift and they sent us a photo of ${prodTitle} lit up that same evening.` },
-            { n: 'Sophie L.', l: 'Glasgow, UK', d: '5 months ago', s: 4, q: `Took a couple of days to dispatch while it was checked, which I appreciate. Worth every penny.` },
-            { n: 'Oscar V.', l: 'Newcastle, UK', d: '5 months ago', s: 5, q: `Warm, inviting, and zero assembly needed—just plug in and switch on.` },
-            { n: 'Alice B.', l: 'Cheltenham, UK', d: '5 months ago', s: 5, q: `The glow is rich and golden rather than harsh yellow. Looks far more expensive than it is.` },
-            { n: 'Sam B.', l: 'Durham, UK', d: '6 months ago', s: 4, q: `Lovely accent lamp—gives off more cozy ambient light than I expected.` },
-            { n: 'Daisy M.', l: 'Winchester, UK', d: '6 months ago', s: 5, q: `Arrived safe and sound in 3 days. Already eyeing another design for our guest room.` },
-            { n: 'Theo R.', l: 'Stratford, UK', d: '6 months ago', s: 5, q: `Looks handcrafted because it genuinely is. Best gift I bought this year.` },
-            { n: 'Layla P.', l: 'Canterbury, UK', d: '6 months ago', s: 5, q: `Soft enough that it does not wake my partner if I am reading late at night.` },
-            { n: 'Leo F.', l: 'York, UK', d: '7 months ago', s: 4, q: `Very charming bedside piece. Smooth walnut-toned base and crisp detailing.` },
-            { n: 'Mia K.', l: 'London, UK', d: '7 months ago', s: 5, q: `Every visitor asks where we found ${prodTitle}. Truly a conversation starter.` },
-            { n: 'Noah D.', l: 'Bristol, UK', d: '7 months ago', s: 5, q: `Feels sturdy, looks bespoke, and we keep it on every evening while watching films.` },
-            { n: 'Isla W.', l: 'Edinburgh, UK', d: '8 months ago', s: 5, q: `My mum has not turned hers off since it arrived. Thoughtful packaging too.` },
-            { n: 'Aiden J.', l: 'Leeds, UK', d: '8 months ago', s: 5, q: `Fantastic in our home office—adds warmth without distracting glare.` },
-            { n: 'Aria B.', l: 'Oxford, UK', d: '8 months ago', s: 5, q: `The brushwork looks even better in person. Very happy with this order.` },
-            { n: 'Max R.', l: 'Manchester, UK', d: '9 months ago', s: 5, q: `Solid base, smooth finish, and super cozy evening lighting.` },
-            { n: 'Lily D.', l: 'Bath, UK', d: '9 months ago', s: 5, q: `Gentle warm glow that instantly makes the bedroom feel relaxing.` },
-            { n: 'Julian S.', l: 'Cambridge, UK', d: '9 months ago', s: 5, q: `Picked up two for our guest room and every guest has complimented them.` },
-            { n: 'Sienna C.', l: 'Cardiff, UK', d: '10 months ago', s: 5, q: `Refreshing change from generic store lamps. Actually feels like it has a soul.` },
-            { n: 'Wyatt G.', l: 'Brighton, UK', d: '10 months ago', s: 4, q: `Great evening accent piece. Pleased with the finish and quick UK courier.` },
-            { n: 'Clara F.', l: 'Norwich, UK', d: '10 months ago', s: 5, q: `Warm, inviting, and beautifully packaged. Will be back for holiday gifts.` },
-            { n: 'Henry K.', l: 'Sheffield, UK', d: '11 months ago', s: 5, q: `Great communication from the team and ${prodTitle} is a real standout.` },
-            { n: 'Zoe H.', l: 'Liverpool, UK', d: '11 months ago', s: 5, q: `Every detail is thoughtfully painted. Looks magical when the sun goes down.` },
-            { n: 'Caleb G.', l: 'Exeter, UK', d: '11 months ago', s: 5, q: `Arrived well ahead of a birthday. Neat packaging and lovely warm light.` },
-            { n: 'Megan C.', l: 'Reading, UK', d: '11 months ago', s: 5, q: `Looks like it was custom-made for our living room.` },
-            { n: 'Ben H.', l: 'Chester, UK', d: '1 year ago', s: 4, q: `Very happy with the build quality and warm light tone.` },
-            { n: 'Sophia N.', l: 'Glasgow, UK', d: '1 year ago', s: 5, q: `Instant mood setter before bed. Right in the sweet spot for brightness.` },
-            { n: 'Ethan V.', l: 'Belfast, UK', d: '1 year ago', s: 5, q: `Solid craftsmanship. You can see the hand-finished texture when illuminated.` },
-            { n: 'Lucas M.', l: 'Nottingham, UK', d: '1 year ago', s: 5, q: `Bought as a housewarming gift for my sister and she loved it.` },
-            { n: 'Nora K.', l: 'Southampton, UK', d: '1 year ago', s: 5, q: `Ordered for my reading nook and it feels so peaceful.` },
-            { n: 'Maya T.', l: 'Newcastle, UK', d: '1 year ago', s: 5, q: `Steady warm golden glow that makes our flat feel like home.` },
-            { n: 'Connor P.', l: 'Cheltenham, UK', d: '1 year ago', s: 5, q: `Sturdy, well wired for UK sockets, and genuinely handcrafted.` }
+            { n: 'Mark L.', l: 'London', d: '5 days ago', s: 5, q: 'Arrived in 3 days well packed. Wooden base feels sturdy and comes with a standard UK plug.' },
+            { n: 'Amy W.', l: 'Bristol', d: '1 week ago', s: 4, q: 'A little smaller than I pictured but actually fits our shelf better. Lovely warm glow.' },
+            { n: 'Nathan P.', l: 'Edinburgh', d: '1 week ago', s: 5, q: `Bought ${prodTitle} for my mum and she leaves it on every evening now.` },
+            { n: 'Sarah M.', l: 'Guildford', d: '2 weeks ago', s: 5, q: 'Really pleased with this. Bright enough for a hallway corner without hurting your eyes.' },
+            { n: 'Dan K.', l: 'Leeds', d: '2 weeks ago', s: 5, q: 'Got it for my wife for our anniversary. Packed in thick foam so nothing moved in transit.' },
+            { n: 'Claire B.', l: 'Oxford', d: '3 weeks ago', s: 4, q: 'Took 5 days to arrive over the weekend, lamp itself is gorgeous when switched on.' },
+            { n: 'Hannah R.', l: 'Bath', d: '3 weeks ago', s: 5, q: 'Plugged straight in, no issues at all. Looks nice on the bedside table even during the day.' },
+            { n: 'Priya S.', l: 'Birmingham', d: '1 month ago', s: 5, q: 'Bought one for our lounge and just ordered a second one as a gift.' },
+            { n: 'Tom W.', l: 'York', d: '1 month ago', s: 4, q: 'Very nice finish. Cable could be a bit longer for where our socket is, otherwise great.' },
+            { n: 'Chloe D.', l: 'Cambridge', d: '1 month ago', s: 5, q: 'Much nicer than a normal lamp. Use it every night while watching telly.' },
+            { n: 'James F.', l: 'Cardiff', d: '28 Oct', s: 5, q: 'Good weight to the base, does not tip easily and switch on the cord is handy.' },
+            { n: 'Ella J.', l: 'Brighton', d: '24 Oct', s: 5, q: 'The painted detail really shows up once you turn it on at dusk. Happy with it.' },
+            { n: 'Liam O.', l: 'Liverpool', d: '19 Oct', s: 5, q: 'Looks great on our sideboard. Two friends already asked where we bought it.' },
+            { n: 'Grace A.', l: 'Norwich', d: '14 Oct', s: 4, q: 'Outer cardboard box had a dent from Royal Mail but the lamp inside was completely fine.' },
+            { n: 'Owen R.', l: 'Sheffield', d: '9 Oct', s: 5, q: 'No buzzing sound from the bulb and the light is a nice soft warm white.' },
+            { n: 'Ruby S.', l: 'Exeter', d: '3 Oct', s: 5, q: 'Brightens up a dark corner of our living room nicely.' },
+            { n: 'Jack P.', l: 'Reading', d: '27 Sep', s: 5, q: `Emailed to check delivery time and got a quick reply. ${prodTitle} arrived two days later.` },
+            { n: 'Freya L.', l: 'Chester', d: '21 Sep', s: 5, q: 'Looks lovely on our dining room cabinet.' },
+            { n: 'Harry N.', l: 'Nottingham', d: '15 Sep', s: 5, q: 'Bought as a wedding gift and they loved it.' },
+            { n: 'Poppy H.', l: 'Southampton', d: '8 Sep', s: 5, q: 'Fast UK delivery and well wrapped.' },
+            { n: 'George M.', l: 'Belfast', d: '2 Sep', s: 5, q: 'Sent to my sister for her new flat, she sent a photo of it lit up straight away.' },
+            { n: 'Sophie L.', l: 'Glasgow', d: '25 Aug', s: 4, q: 'Dispatched after two days, arrived safely. Very happy with the quality.' },
+            { n: 'Oscar V.', l: 'Newcastle', d: '18 Aug', s: 5, q: 'Just plug in and switch on. Simple and looks great.' },
+            { n: 'Alice B.', l: 'Cheltenham', d: '11 Aug', s: 5, q: 'Really cosy golden glow, not harsh at all.' },
+            { n: 'Sam B.', l: 'Durham', d: '4 Aug', s: 4, q: 'Nice little lamp, gives off more light than I expected.' },
+            { n: 'Daisy M.', l: 'Winchester', d: '29 Jul', s: 5, q: 'Arrived in 3 days. Thinking of getting another one for the spare room.' },
+            { n: 'Theo R.', l: 'Stratford', d: '20 Jul', s: 5, q: 'Well made and feels solid.' },
+            { n: 'Layla P.', l: 'Canterbury', d: '14 Jul', s: 5, q: 'Gentle enough to leave on while reading in bed without keeping my partner awake.' },
+            { n: 'Leo F.', l: 'York', d: '6 Jul', s: 4, q: 'Good bedside lamp, nice wooden base.' },
+            { n: 'Mia K.', l: 'London', d: '28 Jun', s: 5, q: `Really happy with ${prodTitle}, looks unique.` },
+            { n: 'Noah D.', l: 'Bristol', d: '19 Jun', s: 5, q: 'Sturdy and looks great in the evenings.' },
+            { n: 'Isla W.', l: 'Edinburgh', d: '10 Jun', s: 5, q: 'Bought for my nan and she loves it.' },
+            { n: 'Aiden J.', l: 'Leeds', d: '3 Jun', s: 5, q: 'Nice warm light on my desk, not glaring.' },
+            { n: 'Aria B.', l: 'Oxford', d: '25 May', s: 5, q: 'Looks even better in person.' },
+            { n: 'Max R.', l: 'Manchester', d: '17 May', s: 5, q: 'Solid base and cosy evening light.' },
+            { n: 'Lily D.', l: 'Bath', d: '9 May', s: 5, q: 'Really relaxing glow in the bedroom.' },
+            { n: 'Julian S.', l: 'Cambridge', d: '2 May', s: 5, q: 'Bought two for our guest bedroom, very pleased.' },
+            { n: 'Sienna C.', l: 'Cardiff', d: '24 Apr', s: 5, q: 'Much nicer than the usual high street lamps.' },
+            { n: 'Wyatt G.', l: 'Brighton', d: '15 Apr', s: 4, q: 'Good accent lamp, quick delivery.' },
+            { n: 'Clara F.', l: 'Norwich', d: '8 Apr', s: 5, q: 'Well packaged and lovely warm light.' },
+            { n: 'Henry K.', l: 'Sheffield', d: '30 Mar', s: 5, q: 'Great little lamp, arrived on time.' },
+            { n: 'Zoe H.', l: 'Liverpool', d: '22 Mar', s: 5, q: 'Love the detail when it is lit up at night.' },
+            { n: 'Caleb G.', l: 'Exeter', d: '14 Mar', s: 5, q: 'Arrived in time for a birthday, neat box.' },
+            { n: 'Megan C.', l: 'Reading', d: '6 Mar', s: 5, q: 'Fits our living room decor really well.' },
+            { n: 'Ben H.', l: 'Chester', d: '26 Feb', s: 4, q: 'Happy with the build and light colour.' },
+            { n: 'Sophia N.', l: 'Glasgow', d: '18 Feb', s: 5, q: 'Not too bright, just right for evenings.' },
+            { n: 'Ethan V.', l: 'Belfast', d: '10 Feb', s: 5, q: 'Looks well made and sturdy.' },
+            { n: 'Lucas M.', l: 'Nottingham', d: '2 Feb', s: 5, q: 'Housewarming gift for my sister, went down well.' },
+            { n: 'Nora K.', l: 'Southampton', d: '24 Jan', s: 5, q: 'Lovely for a quiet reading corner.' },
+            { n: 'Maya T.', l: 'Newcastle', d: '15 Jan', s: 5, q: 'Nice warm glow, zero flicker.' },
+            { n: 'Connor P.', l: 'Cheltenham', d: '7 Jan', s: 5, q: 'Good quality and proper UK 3-pin plug.' }
           ];
 
           const needed = Math.max(0, targetCount - 1);
